@@ -27,13 +27,13 @@
 
 <table>
   <tr>
-    <th align="center">控制中心（默认视图）</th>
-    <th align="center">点击盘位展开详情</th>
+    <th align="center">控制中心（浅色模式）</th>
+    <th align="center">点击盘位详情（深色模式）</th>
     <th align="center">实时传感器</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/mobile-control.png" width="260" alt="手机端控制中心" /></td>
-    <td align="center"><img src="docs/screenshots/mobile-control-detail.png" width="260" alt="手机端盘位详情" /></td>
+    <td align="center"><img src="docs/screenshots/mobile-control.png" width="260" alt="手机端控制中心（浅色模式）" /></td>
+    <td align="center"><img src="docs/screenshots/mobile-control-detail.png" width="260" alt="手机端盘位详情（深色模式）" /></td>
     <td align="center"><img src="docs/screenshots/mobile-sensors.png" width="260" alt="手机端实时传感器" /></td>
   </tr>
 </table>
@@ -42,7 +42,7 @@
 
 ## 适用环境
 
-- **当前版本**：`v1.5.3`
+- **当前版本**：`v1.5.5`
 - **适用机型**：联想个人云 X1（`LENOVO CloudStorage X1`，Intel Celeron N4020 + ITE `IT8613E` + AMI BIOS `46.11`）
 - **适用系统**：飞牛 NAS（fnOS `1.1.3100` 及以上，x86_64 UEFI 引导，已在 `fnOS 1.2.1202 / Linux 6.18` 实机完整验证）
 - **资源开销**：纯 C 静态二进制，零外部运行库依赖，常驻内存约 `1.2 MB`，CPU 占用 `0.0%`
@@ -51,18 +51,18 @@
 
 ## 安装方式
 
-前往 [**GitHub Releases**](https://github.com/chs72/lenovo-x1-hw/releases/latest) 下载最新版本的 `.fpk` 安装包（如 `lenovo_x1_hw-v1.5.3.fpk`）。
+前往 [**GitHub Releases**](https://github.com/chs72/lenovo-x1-hw/releases/latest) 下载最新版本的 `.fpk` 安装包（如 `lenovo_x1_hw-v1.5.5.fpk`）。
 
 ### 方式一：飞牛桌面手动安装（推荐）
 
 1. 打开飞牛「应用中心」，点击右上角 **手动安装**；
-2. 选择下载好的 `lenovo_x1_hw-v1.5.3.fpk` 完成安装；
+2. 选择下载好的 `lenovo_x1_hw-v1.5.5.fpk` 完成安装；
 3. 从桌面或飞牛手机 App 打开 **联想 X1 硬件助手**（仅管理员账号可见与操作）。
 
 ### 方式二：SSH 命令行安装
 
 ```bash
-appcenter-cli install-fpk /path/to/lenovo_x1_hw-v1.5.3.fpk
+appcenter-cli install-fpk /path/to/lenovo_x1_hw-v1.5.5.fpk
 appcenter-cli status lenovo_x1_hw
 ```
 

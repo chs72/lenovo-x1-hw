@@ -1,5 +1,5 @@
 appname=lenovo_x1_hw
-version=1.5.3
+version=1.5.5
 display_name=联想 X1 硬件助手
 desc=专为联想个人云 X1 (L-NAS201) 打造的纯 C 飞牛原生硬件控制应用：支持前面板 LED 状态联动、ITE IT8613E 双风扇智能温控与测速、PC Speaker 蜂鸣器、来电自启读写及独立硬件自检页面。
 source=thirdparty
@@ -13,4 +13,4 @@ desktop_applaunchname=lenovo_x1_hw.main
 ctl_stop=true
 checkport=false
 disable_authorization_path=true
-changelog=v1.5.3 紧贴金属外框裁切纯正视图放大设备占比，优化手机端顶部控制栏两端对齐并收紧灯珠光晕。
+changelog=v1.5.5 去除与飞牛窗口标题栏重复的顶部名称与卡片重复标题，精简首屏空间，优化浅色/深色双主题表现。

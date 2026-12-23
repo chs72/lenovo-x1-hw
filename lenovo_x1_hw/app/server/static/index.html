@@ -99,47 +99,28 @@
       gap: 18px;
     }
 
-    /* Top Navigation Bar */
+    /* Top Navigation Bar (Minimal Single-Row, No Duplicate App Title) */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      flex-wrap: nowrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: -0.02em;
-      box-shadow: 0 4px 12px rgba(37,99,235,.28);
-    }
-    .brand-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: flex;
+    .status-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 1px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink2);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
     }
     .live-dot {
       width: 7px;
@@ -147,8 +128,15 @@
       border-radius: 50%;
       background: var(--ok);
       box-shadow: 0 0 8px var(--ok);
+      flex-shrink: 0;
     }
     .live-dot.err { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+    .ver-sep { color: var(--muted); font-weight: 500; }
+    @media (max-width: 520px) {
+      .ver-sep, #verTag { display: none; }
+      .nav-tabs button { padding: 7px 12px; font-size: 0.83rem; }
+      .status-pill { padding: 6px 9px; font-size: 0.73rem; }
+    }
 
     .nav-tabs {
       display: inline-flex;
@@ -181,14 +169,14 @@
     .page { display: none; flex-direction: column; gap: 16px; }
     .page.active { display: flex; }
 
-    /* Hardware Chassis Hero (Live Photorealistic Device Render) */
+    /* Hardware Chassis Hero (Live Photorealistic Device Render, Adaptive Light/Dark) */
     .chassis-card {
-      background: #0c151c;
-      border: 1px solid var(--chassis-bd);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 18px;
       padding: 16px 20px 18px;
-      color: #e2e8f0;
-      box-shadow: 0 14px 36px rgba(0,0,0,.22);
+      color: var(--ink);
+      box-shadow: 0 4px 20px rgba(15,23,42,.06);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -200,26 +188,25 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 12px;
       position: relative;
       z-index: 2;
     }
-    .chassis-meta {
+    .chassis-badge { margin-right: auto; }
+    .chassis-controls {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
+    .sys-lbl-m { display: none; font-size: 0.78rem; font-weight: 600; color: var(--ink2); }
     @media (max-width: 600px) {
       .chassis-card { padding: 14px 14px 16px; }
-      .chassis-meta { width: 100%; justify-content: space-between; }
-      .chassis-controls { width: 100%; justify-content: space-between; }
-    }
-    .chassis-name {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #f1f5f9;
-      letter-spacing: 0.01em;
+      .chassis-top { gap: 8px; }
+      .chassis-badge { order: 1; }
+      #swMasterWrap { order: 2; }
+      .chassis-controls { order: 3; width: 100%; justify-content: space-between; }
+      .sys-lbl-m { display: inline; }
     }
     .chassis-badge {
       display: inline-flex;
@@ -227,9 +214,9 @@
       gap: 6px;
       font-size: 0.74rem;
       font-weight: 600;
-      color: #94a3b8;
-      background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.09);
+      color: var(--ink2);
+      background: var(--surface2);
+      border: 1px solid var(--line);
       padding: 3px 9px;
       border-radius: 99px;
     }
@@ -237,27 +224,29 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #273244;
-      border: 1px solid rgba(255,255,255,.12);
+      background: var(--muted);
       transition: all .25s;
       flex-shrink: 0;
     }
-    .lamp.w { background: #ffffff; box-shadow: 0 0 8px 1.5px rgba(255,255,255,.78); border-color: #fff; }
-    .lamp.b { background: #3b82f6; box-shadow: 0 0 8px 1.5px rgba(59,130,246,.85); border-color: #93c5fd; }
-    .lamp.o { background: #f97316; box-shadow: 0 0 8px 1.5px rgba(249,115,22,.85); border-color: #fdba74; }
+    .lamp.w { background: var(--ok); box-shadow: 0 0 7px rgba(34,197,94,.65); }
+    .lamp.b { background: #3b82f6; box-shadow: 0 0 7px rgba(59,130,246,.75); }
+    .lamp.o { background: #f97316; box-shadow: 0 0 7px rgba(249,115,22,.75); }
     .lamp.breath { animation: breathe 2.4s ease-in-out infinite; }
     @keyframes breathe { 0%,100% { opacity: .22; } 50% { opacity: 1; } }
 
-    .chassis-controls {
-      display: flex;
+    .chassis-sw-lbl {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink2);
+      cursor: pointer;
     }
     .mini-seg {
       display: inline-flex;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.10);
+      background: var(--surface2);
+      border: 1px solid var(--line);
       border-radius: 9px;
       padding: 2px;
       gap: 2px;
@@ -265,7 +254,7 @@
     .mini-seg button {
       border: 0;
       background: transparent;
-      color: #94a3b8;
+      color: var(--ink2);
       padding: 4px 10px;
       border-radius: 7px;
       font-size: 0.76rem;
@@ -273,10 +262,12 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: background .15s, color .15s;
     }
     .mini-seg button.active {
-      background: rgba(255,255,255,.16);
+      background: var(--accent);
       color: #fff;
+      box-shadow: 0 1px 4px rgba(37,99,235,.28);
     }
 
     /* Live Device Stage */
@@ -284,6 +275,7 @@
       width: 100%;
       display: flex;
       justify-content: center;
+      padding: 4px 0 6px;
       position: relative;
       z-index: 1;
       user-select: none;
@@ -293,9 +285,7 @@
       width: 100%;
       max-width: 640px;
       aspect-ratio: 960 / 775;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0c151c;
+      background: transparent;
     }
     .chassis-img {
       display: block;
@@ -303,6 +293,7 @@
       height: 100%;
       object-fit: contain;
       pointer-events: none;
+      filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.22));
     }
 
     /* 5 Physical Drive Bay Overlays */
@@ -446,7 +437,7 @@
     .bay-hint {
       text-align: center;
       font-size: 0.74rem;
-      color: #64748b;
+      color: var(--muted);
       margin-top: -2px;
     }
     .bay-detail {
@@ -455,8 +446,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.11);
+      background: var(--surface2);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 10px 14px;
       animation: fadeSlide .18s ease-out;
@@ -476,9 +467,9 @@
     .bay-detail-slot {
       font-size: 0.78rem;
       font-weight: 700;
-      color: #f8fafc;
-      background: rgba(59,130,246,0.22);
-      border: 1px solid rgba(96,165,250,0.35);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(59,130,246,0.28);
       padding: 2px 9px;
       border-radius: 99px;
       white-space: nowrap;
@@ -489,27 +480,27 @@
       gap: 8px;
       flex-wrap: wrap;
       font-size: 0.82rem;
-      color: #e2e8f0;
+      color: var(--ink);
     }
     .bay-tag {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.10);
+      background: var(--surface);
+      border: 1px solid var(--line);
       padding: 2px 8px;
       border-radius: 7px;
       font-weight: 600;
       font-size: 0.78rem;
-      color: #f1f5f9;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
     .bay-model {
       font-size: 0.78rem;
-      color: #94a3b8;
+      color: var(--ink2);
       word-break: break-all;
     }
     .bay-detail-close {
       border: 0;
-      background: rgba(255,255,255,0.08);
-      color: #cbd5e1;
+      background: var(--line);
+      color: var(--ink2);
       width: 24px;
       height: 24px;
       border-radius: 7px;
@@ -520,7 +511,7 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .bay-detail-close:hover { background: rgba(255,255,255,0.16); color: #fff; }
+    .bay-detail-close:hover { background: var(--line2); color: var(--ink); }
 
     /* Main Surfaces */
     .panel {
@@ -1064,24 +1055,20 @@
 </head>
 <body>
   <div class="shell">
-    <!-- Top Header & Navigation -->
+    <!-- Top Navigation & Status -->
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">X1</div>
-        <div>
-          <div class="brand-title">联想 X1 硬件助手 <span class="pill-tag" id="verTag">v1.5.3</span></div>
-          <div class="brand-sub">
-            <span class="live-dot" id="liveDot"></span>
-            <span id="liveText">正在连接...</span>
-          </div>
-        </div>
-      </div>
-
       <nav class="nav-tabs" aria-label="主导航">
         <button type="button" class="active" data-page="control">控制中心</button>
         <button type="button" data-page="sensors">传感器</button>
         <button type="button" data-page="diag">硬件诊断</button>
       </nav>
+
+      <div class="status-pill">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="liveText">连接中</span>
+        <span class="ver-sep">·</span>
+        <span id="verTag">v1.5.5</span>
+      </div>
     </header>
 
     <!-- ==================== PAGE 1: CONTROL CENTER ==================== -->
@@ -1089,27 +1076,25 @@
       <!-- Live Photorealistic Front Panel + 5-Bay Interactive Render -->
       <section class="chassis-card">
         <div class="chassis-top">
-          <div class="chassis-meta">
-            <span class="chassis-name">联想个人云 X1</span>
-            <span class="chassis-badge" id="chassisSummary"><span class="lamp" id="lampLanMini"></span><span id="lanLabel">LAN</span></span>
-          </div>
+          <span class="chassis-badge" id="chassisSummary"><span class="lamp" id="lampLanMini"></span><span id="lanLabel">LAN</span></span>
           <div class="chassis-controls">
+            <span class="sys-lbl-m">状态灯</span>
             <div class="mini-seg" id="sysModeSeg" title="整机状态灯模式（即时生效）">
               <button type="button" data-sys="auto">自动</button>
               <button type="button" data-sys="solid">常亮</button>
               <button type="button" data-sys="breath">呼吸</button>
               <button type="button" data-sys="off">关</button>
             </div>
-            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#cbd5e1;cursor:pointer;">
-              <span>面板灯</span>
-              <span class="sw dark-bg"><input type="checkbox" role="switch" id="ledMasterSw" /></span>
-            </label>
           </div>
+          <label class="chassis-sw-lbl" id="swMasterWrap">
+            <span>面板灯</span>
+            <span class="sw"><input type="checkbox" role="switch" id="ledMasterSw" /></span>
+          </label>
         </div>
 
         <div class="chassis-stage-wrap">
           <div class="chassis-stage" id="chassisStage">
-            <img class="chassis-img" id="chassisImg" src="chassis.webp?v=153" alt="联想个人云 X1 实机实时视图" draggable="false" />
+            <img class="chassis-img" id="chassisImg" src="chassis.webp?v=154" alt="联想个人云 X1 实机实时视图" draggable="false" />
 
             <!-- 5 Interactive Physical Drive Bays -->
             <button type="button" class="bay-slot empty" data-slot="1" aria-label="盘位 1"><span class="bay-stat"></span></button>
@@ -1570,7 +1555,7 @@
     const sensorHist = { pkgW: [], coreW: [], cpuT: [], gpuT: [], acpiT: [] };
 
     // Ensure chassis image loads reliably under reverse proxy prefix with or without trailing slash
-    document.getElementById("chassisImg").src = BASE + "/chassis.webp?v=153";
+    document.getElementById("chassisImg").src = BASE + "/chassis.webp?v=154";
 
     function renderBayDetail() {
       const box = document.getElementById("bayDetail");
@@ -1588,7 +1573,7 @@
       const tagsEl = document.getElementById("bdTags");
       const modelEl = document.getElementById("bdModel");
       if (!d || !d.present) {
-        tagsEl.innerHTML = `<span class="bay-tag" style="color:#94a3b8;">空槽位</span>`;
+        tagsEl.innerHTML = `<span class="bay-tag" style="color:var(--muted);">空槽位</span>`;
         modelEl.textContent = "未安装硬盘";
       } else {
         const sizeLabel = d.size_gb >= 1000 ? (d.size_gb / 1000).toFixed(1) + " TB" : Math.round(d.size_gb) + " GB";
@@ -1944,9 +1929,9 @@
       const t = data.telemetry;
       const c = data.config;
 
-      document.getElementById("verTag").textContent = "v" + (data.version || "1.5.3");
+      document.getElementById("verTag").textContent = "v" + (data.version || "1.5.5");
       document.getElementById("liveDot").className = "live-dot";
-      document.getElementById("liveText").textContent = "服务运行中";
+      document.getElementById("liveText").textContent = "运行中";
 
       // Live Physical Front Panel LEDs + Summary Badge
       const ledOn = !!c.led.enabled;
@@ -2128,7 +2113,7 @@
         <div class="probe-item"><div class="k">主板版本</div><div class="v">${dev.board || "--"}</div></div>
         <div class="probe-item"><div class="k">处理器</div><div class="v">${dev.cpu || "--"}</div></div>
         <div class="probe-item"><div class="k">固件版本</div><div class="v">${biosVerStr}</div></div>
-        <div class="probe-item"><div class="k">应用版本</div><div class="v">v${data.version || "1.5.3"}</div></div>
+        <div class="probe-item"><div class="k">应用版本</div><div class="v">v${data.version || "1.5.5"}</div></div>
         <div class="probe-item"><div class="k">风扇转速</div><div class="v">左 ${rLeft} / 右 ${rRight} RPM (${Math.round(pwm*100/255)}%)</div></div>
         <div class="probe-item"><div class="k">网口状态</div><div class="v">${ifStr}</div></div>
         <div class="probe-item"><div class="k">来电自启</div><div class="v">${hasState ? plName(bios.power_loss) : "未同步"}</div></div>
