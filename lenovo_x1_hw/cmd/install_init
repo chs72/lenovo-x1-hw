@@ -1,0 +1,47 @@
+#!/bin/bash
+
+read_dmi() {
+  local f="/sys/class/dmi/id/$1"
+  [ -r "$f" ] && tr -d '\r\n' < "$f" 2>/dev/null || echo ""
+}
+
+SYS_VENDOR="$(read_dmi sys_vendor)"
+PRODUCT_NAME="$(read_dmi product_name)"
+BOARD_VENDOR="$(read_dmi board_vendor)"
+BOARD_NAME="$(read_dmi board_name)"
+BIOS_VENDOR="$(read_dmi bios_vendor)"
+
+VENDOR_LC="$(printf '%s %s' "$SYS_VENDOR" "$BOARD_VENDOR" | tr '[:upper:]' '[:lower:]')"
+PRODUCT_LC="$(printf '%s' "$PRODUCT_NAME" | tr '[:upper:]' '[:lower:]')"
+BOARD_LC="$(printf '%s' "$BOARD_NAME" | tr '[:upper:]' '[:lower:]')"
+BIOS_LC="$(printf '%s' "$BIOS_VENDOR" | tr '[:upper:]' '[:lower:]')"
+
+IS_LENOVO=0
+case "$VENDOR_LC" in
+  *lenovo*) IS_LENOVO=1 ;;
+esac
+
+IS_X1=0
+case "$PRODUCT_LC" in
+  *"cloudstorage x1"*) IS_X1=1 ;;
+esac
+if [ "$IS_X1" -eq 0 ] && [ "$BOARD_LC" = "x1" ]; then
+  case "$PRODUCT_LC" in
+    *thinkpad*|*yoga*|*legion*|*ideapad*) IS_X1=0 ;;
+    *) IS_X1=1 ;;
+  esac
+fi
+
+IS_AMI=0
+case "$BIOS_LC" in
+  *"american megatrends"*) IS_AMI=1 ;;
+esac
+
+if [ "$IS_LENOVO" -ne 1 ] || [ "$IS_X1" -ne 1 ] || [ "$IS_AMI" -ne 1 ]; then
+  MSG="机型不兼容：本应用仅支持联想个人云 X1 (LENOVO CloudStorage X1)，当前设备为「${SYS_VENDOR:-未知} ${PRODUCT_NAME:-未知} (主板: ${BOARD_NAME:-未知})」，已自动拦截安装以保护硬件与 BIOS。"
+  echo "$MSG" >&2
+  [ -n "$TRIM_TEMP_LOGFILE" ] && echo "$MSG" > "$TRIM_TEMP_LOGFILE"
+  exit 1
+fi
+
+exit 0

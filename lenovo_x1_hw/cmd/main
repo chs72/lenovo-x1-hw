@@ -1,0 +1,125 @@
+#!/bin/bash
+
+LOG_FILE="${TRIM_PKGVAR}/app.log"
+PID_FILE="${TRIM_PKGVAR}/app.pid"
+SOCKET_PATH="${TRIM_APPDEST}/app.sock"
+CONFIG_PATH="${TRIM_PKGETC}/config.json"
+STATIC_DIR="${TRIM_APPDEST}/server/static"
+BIN_PATH="${TRIM_APPDEST}/server/lenovo_x1_hwd"
+GATEWAY_PREFIX="/app/lenovo_x1_hw"
+
+mkdir -p "${TRIM_PKGVAR}" "${TRIM_PKGETC}"
+
+log_msg() {
+  echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOG_FILE"
+}
+
+check_process() {
+  local pid="$1"
+  [ -n "$pid" ] && [ -d "/proc/$pid" ] || return 1
+  local comm
+  comm="$(cat "/proc/$pid/comm" 2>/dev/null)"
+  [ "$comm" = "lenovo_x1_hwd" ]
+}
+
+status_app() {
+  if [ -f "$PID_FILE" ]; then
+    local pid
+    pid="$(head -n 1 "$PID_FILE" | tr -d '[:space:]')"
+    if check_process "$pid"; then
+      return 0
+    fi
+    rm -f "$PID_FILE"
+  fi
+  return 1
+}
+
+start_app() {
+  if status_app; then
+    return 0
+  fi
+
+  if [ ! -x "$BIN_PATH" ]; then
+    echo "缺少可执行文件: $BIN_PATH" > "$TRIM_TEMP_LOGFILE"
+    exit 1
+  fi
+
+  # Clean up any orphan lenovo_x1_hwd before starting fresh
+  if ! status_app; then
+    pkill -x lenovo_x1_hwd 2>/dev/null || true
+  fi
+  log_msg "Starting lenovo_x1_hwd..."
+  rm -f "$SOCKET_PATH"
+
+  GATEWAY_PREFIX="$GATEWAY_PREFIX" \
+  SOCKET_PATH="$SOCKET_PATH" \
+  CONFIG_PATH="$CONFIG_PATH" \
+  STATIC_DIR="$STATIC_DIR" \
+  TRIM_APPVER="${TRIM_APPVER:-1.0.0}" \
+  "$BIN_PATH" >> "$LOG_FILE" 2>&1 &
+
+  local pid="$!"
+  echo "$pid" > "$PID_FILE"
+
+  # Wait up to 3s for socket creation
+  local i=0
+  while [ "$i" -lt 30 ]; do
+    if [ -S "$SOCKET_PATH" ]; then
+      chmod 666 "$SOCKET_PATH" 2>/dev/null || true
+      log_msg "Started successfully (PID=$pid)"
+      return 0
+    fi
+    if ! check_process "$pid"; then
+      log_msg "Process exited prematurely"
+      echo "硬件守护进程启动失败，请查看 ${LOG_FILE}" > "$TRIM_TEMP_LOGFILE"
+      rm -f "$PID_FILE"
+      exit 1
+    fi
+    sleep 0.1
+    i=$((i + 1))
+  done
+
+  log_msg "Started (PID=$pid)"
+  return 0
+}
+
+stop_app() {
+  log_msg "Stopping lenovo_x1_hwd..."
+  if [ -f "$PID_FILE" ]; then
+    local pid
+    pid="$(head -n 1 "$PID_FILE" | tr -d '[:space:]')"
+    if check_process "$pid"; then
+      kill -TERM "$pid" 2>> "$LOG_FILE" || true
+      local count=0
+      while check_process "$pid" && [ "$count" -lt 10 ]; do
+        sleep 0.5
+        count=$((count + 1))
+      done
+      if check_process "$pid"; then
+        kill -KILL "$pid" 2>> "$LOG_FILE" || true
+      fi
+    fi
+    rm -f "$PID_FILE"
+  fi
+  rm -f "$SOCKET_PATH"
+  return 0
+}
+
+case "$1" in
+  start)
+    start_app
+    ;;
+  stop)
+    stop_app
+    ;;
+  status)
+    if status_app; then
+      exit 0
+    fi
+    exit 3
+    ;;
+  *)
+    echo "Unknown command: $1" > "$TRIM_TEMP_LOGFILE"
+    exit 1
+    ;;
+esac

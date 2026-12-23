@@ -1,0 +1,7 @@
+{
+  "defaults": {
+    "run-as": "root"
+  },
+  "username": "lenovo_x1_hw",
+  "groupname": "lenovo_x1_hw"
+}

@@ -1,0 +1,9 @@
+# 本地素材、打包工具与编译产物（成品 .fpk 请前往 Releases 下载）
+assets/
+tools/
+*.fpk
+*.o
+*.tmp
+lenovo_x1_hw/app/server/lenovo_x1_hwd
+lenovo_x1_hw/app/server/x1_bios_cfg.efi
+.DS_Store

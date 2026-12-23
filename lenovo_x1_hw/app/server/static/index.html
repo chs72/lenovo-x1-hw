@@ -1,0 +1,2352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>联想 X1 硬件助手</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-l: #eef1f6;          --bg-d: #0b0f14;
+      --surface-l: #ffffff;     --surface-d: #131922;
+      --surface2-l: #f6f8fb;    --surface2-d: #19222e;
+      --chassis-l: #1a202c;     --chassis-d: #0e131a;
+      --chassis-bd-l: #2d3748;  --chassis-bd-d: #222d3d;
+      --line-l: rgba(15,23,42,.09);   --line-d: rgba(255,255,255,.08);
+      --line2-l: rgba(15,23,42,.15);  --line2-d: rgba(255,255,255,.14);
+      --ink-l: #0f172a;         --ink-d: #edf2f9;
+      --ink2-l: #475569;        --ink2-d: #94a3b8;
+      --muted-l: #7b8aa0;       --muted-d: #64748b;
+      --accent-l: #2563eb;      --accent-d: #3b82f6;
+      --accent-soft-l: rgba(37,99,235,.10); --accent-soft-d: rgba(59,130,246,.16);
+      --ok-l: #16a34a;          --ok-d: #22c55e;
+      --warn-l: #ea580c;        --warn-d: #f97316;
+      --danger-l: #dc2626;      --danger-d: #ef4444;
+
+      --bg: var(--bg-l);
+      --surface: var(--surface-l);
+      --surface2: var(--surface2-l);
+      --chassis: var(--chassis-l);
+      --chassis-bd: var(--chassis-bd-l);
+      --line: var(--line-l);
+      --line2: var(--line2-l);
+      --ink: var(--ink-l);
+      --ink2: var(--ink2-l);
+      --muted: var(--muted-l);
+      --accent: var(--accent-l);
+      --accent-soft: var(--accent-soft-l);
+      --ok: var(--ok-l);
+      --warn: var(--warn-l);
+      --danger: var(--danger-l);
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-d);
+        --surface: var(--surface-d);
+        --surface2: var(--surface2-d);
+        --chassis: var(--chassis-d);
+        --chassis-bd: var(--chassis-bd-d);
+        --line: var(--line-d);
+        --line2: var(--line2-d);
+        --ink: var(--ink-d);
+        --ink2: var(--ink2-d);
+        --muted: var(--muted-d);
+        --accent: var(--accent-d);
+        --accent-soft: var(--accent-soft-d);
+        --ok: var(--ok-d);
+        --warn: var(--warn-d);
+        --danger: var(--danger-d);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --surface: light-dark(var(--surface-l), var(--surface-d));
+        --surface2: light-dark(var(--surface2-l), var(--surface2-d));
+        --chassis: light-dark(var(--chassis-l), var(--chassis-d));
+        --chassis-bd: light-dark(var(--chassis-bd-l), var(--chassis-bd-d));
+        --line: light-dark(var(--line-l), var(--line-d));
+        --line2: light-dark(var(--line2-l), var(--line2-d));
+        --ink: light-dark(var(--ink-l), var(--ink-d));
+        --ink2: light-dark(var(--ink2-l), var(--ink2-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d));
+        --accent-soft: light-dark(var(--accent-soft-l), var(--accent-soft-d));
+        --ok: light-dark(var(--ok-l), var(--ok-d));
+        --warn: light-dark(var(--warn-l), var(--warn-d));
+        --danger: light-dark(var(--danger-l), var(--danger-d));
+      }
+
+      accent-color: var(--accent);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(37,99,235,.28);
+    }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+    .live-dot.err { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .nav-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--ink2);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background .15s, color .15s;
+    }
+    .nav-tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37,99,235,.32);
+    }
+
+    .page { display: none; flex-direction: column; gap: 16px; }
+    .page.active { display: flex; }
+
+    /* Hardware Chassis Hero (Live Photorealistic Device Render) */
+    .chassis-card {
+      background: #0c151c;
+      border: 1px solid var(--chassis-bd);
+      border-radius: 18px;
+      padding: 16px 20px 18px;
+      color: #e2e8f0;
+      box-shadow: 0 14px 36px rgba(0,0,0,.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chassis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .chassis-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 600px) {
+      .chassis-card { padding: 14px 14px 16px; }
+      .chassis-meta { width: 100%; justify-content: space-between; }
+      .chassis-controls { width: 100%; justify-content: space-between; }
+    }
+    .chassis-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: 0.01em;
+    }
+    .chassis-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .lamp {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #273244;
+      border: 1px solid rgba(255,255,255,.12);
+      transition: all .25s;
+      flex-shrink: 0;
+    }
+    .lamp.w { background: #ffffff; box-shadow: 0 0 8px 1.5px rgba(255,255,255,.78); border-color: #fff; }
+    .lamp.b { background: #3b82f6; box-shadow: 0 0 8px 1.5px rgba(59,130,246,.85); border-color: #93c5fd; }
+    .lamp.o { background: #f97316; box-shadow: 0 0 8px 1.5px rgba(249,115,22,.85); border-color: #fdba74; }
+    .lamp.breath { animation: breathe 2.4s ease-in-out infinite; }
+    @keyframes breathe { 0%,100% { opacity: .22; } 50% { opacity: 1; } }
+
+    .chassis-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mini-seg {
+      display: inline-flex;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-seg button {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mini-seg button.active {
+      background: rgba(255,255,255,.16);
+      color: #fff;
+    }
+
+    /* Live Device Stage */
+    .chassis-stage-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      user-select: none;
+    }
+    .chassis-stage {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 960 / 775;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0c151c;
+    }
+    .chassis-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* 5 Physical Drive Bay Overlays */
+    .bay-slot {
+      position: absolute;
+      top: 16.662%;
+      width: 11.394%;
+      height: 58.730%;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: background .22s ease, border-color .2s ease, box-shadow .2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .bay-slot[data-slot="1"] { left: 14.830%; }
+    .bay-slot[data-slot="2"] { left: 29.512%; }
+    .bay-slot[data-slot="3"] { left: 44.193%; }
+    .bay-slot[data-slot="4"] { left: 58.875%; }
+    .bay-slot[data-slot="5"] { left: 73.337%; width: 11.505%; }
+
+    .bay-slot.empty {
+      background: rgba(5, 8, 12, 0.56);
+    }
+    .bay-slot.empty:hover {
+      background: rgba(5, 8, 12, 0.36);
+      border-color: rgba(255,255,255,0.16);
+    }
+    .bay-slot.present {
+      background: linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 45%, rgba(0,0,0,0.02) 100%);
+      border-color: rgba(255,255,255,0.11);
+    }
+    .bay-slot.present:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.035) 50%, rgba(0,0,0,0.02) 100%);
+      border-color: rgba(255,255,255,0.32);
+    }
+    .bay-slot.selected {
+      border-color: rgba(96, 165, 250, 0.92) !important;
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.45), 0 0 16px rgba(59, 130, 246, 0.34);
+    }
+    .bay-slot.present::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      border-radius: 0 0 2px 2px;
+      background: rgba(248, 250, 252, 0.72);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+      transition: background .25s, box-shadow .25s;
+    }
+    .bay-slot.present.standby::before {
+      background: rgba(147, 197, 253, 0.78);
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.55);
+    }
+    .bay-slot.present.err::before {
+      background: #f97316;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.85);
+    }
+
+    .bay-stat {
+      margin-top: 44%;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: clamp(10px, 2.2vw, 13px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: rgba(241, 245, 249, 0.92);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .bay-slot.standby .bay-stat {
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .bay-slot.err .bay-stat {
+      color: #fdba74;
+    }
+    .bay-slot.empty .bay-stat {
+      display: none;
+    }
+
+    /* Physical Power Button Bar & 7 Front Panel LEDs */
+    .hw-pwr {
+      position: absolute;
+      left: 16.574%;
+      top: 85.979%;
+      width: 2.524%;
+      height: 0.469%;
+      transform: translate(-50%, -50%);
+      border-radius: 99px;
+      background: rgba(248, 252, 255, 0.96);
+      box-shadow: 0 0 4px 1px rgba(226, 242, 255, 0.85), 0 0 9px 1.5px rgba(191, 219, 254, 0.42);
+      pointer-events: none;
+    }
+    .hw-led {
+      position: absolute;
+      top: 85.771%;
+      width: 0.94%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: transparent;
+      pointer-events: none;
+      transition: background .25s, box-shadow .25s, opacity .25s;
+    }
+    .hw-led[data-led="status"] { left: 23.022%; }
+    .hw-led[data-led="lan"]    { left: 27.302%; }
+    .hw-led[data-led="disk1"]  { left: 31.594%; }
+    .hw-led[data-led="disk2"]  { left: 35.885%; }
+    .hw-led[data-led="disk3"]  { left: 40.176%; }
+    .hw-led[data-led="disk4"]  { left: 44.468%; }
+    .hw-led[data-led="disk5"]  { left: 48.759%; }
+
+    .hw-led.w {
+      background: #ffffff;
+      box-shadow: 0 0 3px 1px rgba(255,255,255,0.95), 0 0 7px 2px rgba(219,234,254,0.58);
+    }
+    .hw-led.b {
+      background: #60a5fa;
+      box-shadow: 0 0 3.5px 1px rgba(59,130,246,0.95), 0 0 8px 2px rgba(59,130,246,0.65);
+    }
+    .hw-led.o {
+      background: #fb923c;
+      box-shadow: 0 0 3.5px 1px rgba(249,115,22,0.95), 0 0 8px 2px rgba(249,115,22,0.65);
+    }
+    .hw-led.breath { animation: breathe 2.4s ease-in-out infinite; }
+
+    /* On-Demand Click Detail Drawer */
+    .bay-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      margin-top: -2px;
+    }
+    .bay-detail {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 12px;
+      padding: 10px 14px;
+      animation: fadeSlide .18s ease-out;
+    }
+    .bay-detail.show { display: flex; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .bay-detail-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .bay-detail-slot {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(59,130,246,0.22);
+      border: 1px solid rgba(96,165,250,0.35);
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .bay-detail-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .bay-tag {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: #f1f5f9;
+      font-variant-numeric: tabular-nums;
+    }
+    .bay-model {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+    .bay-detail-close {
+      border: 0;
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .bay-detail-close:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+    /* Main Surfaces */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .panel-hd h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Fan Studio Layout */
+    .fan-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 760px) {
+      .fan-grid { grid-template-columns: 1fr; }
+    }
+    .fan-cluster {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .fan-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .fan-unit {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .fan-svg {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      transform-origin: center center;
+      animation: spin var(--spin-dur, 0s) linear infinite;
+      will-change: transform;
+    }
+    .fan-svg.stopped { animation: none; opacity: .38; color: var(--muted); }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .fan-rpm {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .fan-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    .temp-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .temp-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 9px;
+      min-width: 0;
+    }
+    .temp-box .k { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+    .temp-box .v { font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .pwm-bar-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .pwm-bar-hd { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink2); font-weight: 600; }
+    .pwm-track { height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .pwm-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #3b82f6, #06b6d4); transition: width .35s; }
+
+    .fan-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    /* SVG Curve Chart */
+    .chart-box {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px 8px;
+    }
+    .chart-box svg { width: 100%; height: 148px; display: block; overflow: visible; }
+
+    /* Segmented & Chips */
+    .seg {
+      display: inline-flex;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ink2);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all .15s;
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      border: 1px solid var(--line2);
+      background: var(--surface2);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, transform .08s;
+    }
+    .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .chip:active { transform: scale(.97); }
+    .chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip.orange:hover { border-color: var(--warn); }
+    .chip.blue:hover { border-color: #3b82f6; }
+
+    /* Accessible Native Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .switch-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .switch-row:first-child { padding-top: 0; }
+    .switch-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .switch-label strong { font-size: 0.88rem; font-weight: 600; }
+    .switch-label span { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+    @media (max-width: 560px) {
+      .switch-row.stack-sm { flex-direction: column; align-items: stretch; gap: 10px; }
+      .switch-row.stack-sm .seg { width: 100%; }
+      .switch-row.stack-sm .seg button { flex: 1; text-align: center; padding: 6px 8px; }
+    }
+
+    .sw {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sw input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--line2);
+      position: relative;
+      cursor: pointer;
+      transition: background .2s;
+      margin: 0;
+    }
+    .sw input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,.25);
+      transition: transform .2s;
+    }
+    .sw input:checked { background: var(--accent); }
+    .sw input:checked::after { transform: translateX(18px); }
+    .sw input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sw.dark-bg input { background: rgba(255,255,255,.18); }
+    .sw.dark-bg input:checked { background: #3b82f6; }
+
+    /* Bottom Two-Column Compact Settings */
+    .split-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* Collapsible Curve Editor */
+    details.drawer {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface2);
+      padding: 10px 14px;
+    }
+    details.drawer summary {
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink2);
+      user-select: none;
+    }
+    .drawer-body { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+    table.curve { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    table.curve th, table.curve td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: center; }
+    table.curve th { color: var(--muted); font-weight: 600; }
+    input[type="number"] {
+      width: 62px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--line2);
+      background: var(--surface);
+      color: var(--ink);
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    input[type="range"] { width: 100%; cursor: pointer; }
+
+    /* Diagnostic Page */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .diag-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .diag-group h3 {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink2);
+      font-weight: 700;
+    }
+    .probe-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .probe-item {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .probe-item .k { font-size: 0.72rem; color: var(--muted); }
+    .probe-item .v { font-size: 0.86rem; font-weight: 600; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .pill-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      color: var(--ink2);
+    }
+    .pill-tag.warn { color: var(--warn); border-color: rgba(249,115,22,.35); }
+    .pill-tag.ok { color: var(--ok); border-color: rgba(34,197,94,.35); }
+
+    /* Sensors Page */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-tile {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-tile .k { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .kpi-tile .v {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-tile .s { font-size: 0.73rem; color: var(--ink2); font-variant-numeric: tabular-nums; }
+
+    .wave-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 760px) { .wave-grid { grid-template-columns: 1fr; } }
+    .wave-card {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wave-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink2);
+    }
+    .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .wave-card svg { width: 100%; height: 132px; display: block; }
+
+    .meter-list { display: flex; flex-direction: column; gap: 11px; }
+    .meter-row { display: flex; flex-direction: column; gap: 5px; }
+    .meter-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+    .meter-top .name { font-weight: 600; color: var(--ink); }
+    .meter-top .sub { font-size: 0.74rem; color: var(--muted); font-weight: 500; margin-left: 6px; }
+    .meter-top .val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .meter-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+      position: relative;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
+      transition: width .35s ease;
+    }
+    .meter-fill.ok { background: var(--ok); }
+    .meter-fill.warn { background: var(--warn); }
+    .meter-fill.purple { background: #8b5cf6; }
+    .meter-fill.teal { background: #14b8a6; }
+
+    .volt-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+    .volt-rail {
+      position: relative;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .volt-safe {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(34,197,94,.24);
+    }
+    .volt-pin {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 4px;
+      border-radius: 2px;
+      background: var(--ok);
+      transform: translateX(-50%);
+      transition: left .35s ease;
+    }
+    .volt-pin.warn { background: var(--warn); }
+
+    .sensor-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .sensor-kv {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sensor-kv .k { font-size: 0.73rem; color: var(--muted); }
+    .sensor-kv .v { font-size: 1rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .sensor-kv .s { font-size: 0.72rem; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* BIOS Pending Banner & Native Confirm Dialog */
+    .bios-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(249, 115, 22, 0.09);
+      border: 1px solid rgba(249, 115, 22, 0.34);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bios-banner.show { display: flex; }
+    .bios-banner.info {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.34);
+    }
+    .bios-banner.info .bios-banner-txt strong { color: var(--accent); }
+    .bios-banner-txt { display: flex; flex-direction: column; gap: 3px; font-size: 0.82rem; }
+    .bios-banner-txt strong { color: var(--warn); font-size: 0.85rem; }
+    .bios-banner-txt span { color: var(--ink2); }
+    .bios-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip.danger {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #fff;
+    }
+    .chip.danger:hover { filter: brightness(1.06); }
+
+    dialog.confirm-dlg {
+      margin: auto;
+      max-width: 420px;
+      width: calc(100% - 32px);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--line2);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    dialog.confirm-dlg::backdrop { background: rgba(15, 23, 42, .56); backdrop-filter: blur(4px); }
+    dialog.confirm-dlg h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+    dialog.confirm-dlg p { margin: 0 0 14px; font-size: 0.85rem; color: var(--ink2); line-height: 1.55; }
+    dialog.confirm-dlg .dlg-list {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink);
+    }
+    dialog.confirm-dlg .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @supports not (accent-color: auto) {
+      input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; }
+      input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 4px; background: var(--line2); }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+        background: var(--accent); margin-top: -5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header & Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">X1</div>
+        <div>
+          <div class="brand-title">联想 X1 硬件助手 <span class="pill-tag" id="verTag">v1.5.3</span></div>
+          <div class="brand-sub">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="liveText">正在连接...</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主导航">
+        <button type="button" class="active" data-page="control">控制中心</button>
+        <button type="button" data-page="sensors">传感器</button>
+        <button type="button" data-page="diag">硬件诊断</button>
+      </nav>
+    </header>
+
+    <!-- ==================== PAGE 1: CONTROL CENTER ==================== -->
+    <main class="page active" id="page-control">
+      <!-- Live Photorealistic Front Panel + 5-Bay Interactive Render -->
+      <section class="chassis-card">
+        <div class="chassis-top">
+          <div class="chassis-meta">
+            <span class="chassis-name">联想个人云 X1</span>
+            <span class="chassis-badge" id="chassisSummary"><span class="lamp" id="lampLanMini"></span><span id="lanLabel">LAN</span></span>
+          </div>
+          <div class="chassis-controls">
+            <div class="mini-seg" id="sysModeSeg" title="整机状态灯模式（即时生效）">
+              <button type="button" data-sys="auto">自动</button>
+              <button type="button" data-sys="solid">常亮</button>
+              <button type="button" data-sys="breath">呼吸</button>
+              <button type="button" data-sys="off">关</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:#cbd5e1;cursor:pointer;">
+              <span>面板灯</span>
+              <span class="sw dark-bg"><input type="checkbox" role="switch" id="ledMasterSw" /></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="chassis-stage-wrap">
+          <div class="chassis-stage" id="chassisStage">
+            <img class="chassis-img" id="chassisImg" src="chassis.webp?v=153" alt="联想个人云 X1 实机实时视图" draggable="false" />
+
+            <!-- 5 Interactive Physical Drive Bays -->
+            <button type="button" class="bay-slot empty" data-slot="1" aria-label="盘位 1"><span class="bay-stat"></span></button>
+            <button type="button" class="bay-slot empty" data-slot="2" aria-label="盘位 2"><span class="bay-stat"></span></button>
+            <button type="button" class="bay-slot empty" data-slot="3" aria-label="盘位 3"><span class="bay-stat"></span></button>
+            <button type="button" class="bay-slot empty" data-slot="4" aria-label="盘位 4"><span class="bay-stat"></span></button>
+            <button type="button" class="bay-slot empty" data-slot="5" aria-label="盘位 5"><span class="bay-stat"></span></button>
+
+            <!-- Physical Front Panel Power Bar + 7 Real LEDs -->
+            <span class="hw-pwr" aria-hidden="true"></span>
+            <span class="hw-led" data-led="status" id="hwLedSys" aria-hidden="true"></span>
+            <span class="hw-led" data-led="lan" id="hwLedLan" aria-hidden="true"></span>
+            <span class="hw-led" data-led="disk1" id="hwLedDisk1" aria-hidden="true"></span>
+            <span class="hw-led" data-led="disk2" id="hwLedDisk2" aria-hidden="true"></span>
+            <span class="hw-led" data-led="disk3" id="hwLedDisk3" aria-hidden="true"></span>
+            <span class="hw-led" data-led="disk4" id="hwLedDisk4" aria-hidden="true"></span>
+            <span class="hw-led" data-led="disk5" id="hwLedDisk5" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="bay-hint" id="bayHint">点击任意硬盘托架查看类型、容量与型号</div>
+
+        <div class="bay-detail" id="bayDetail" role="region" aria-label="盘位详情">
+          <div class="bay-detail-main">
+            <span class="bay-detail-slot" id="bdSlot">盘位 --</span>
+            <div class="bay-detail-tags" id="bdTags"></div>
+            <span class="bay-model" id="bdModel"></span>
+          </div>
+          <button type="button" class="bay-detail-close" id="bdClose" aria-label="收起详情">×</button>
+        </div>
+      </section>
+
+      <!-- Dual Fan Thermal Studio -->
+      <section class="panel">
+        <div class="panel-hd">
+          <h2>双风扇温控 <span class="pill-tag" id="fanStatusPill">自动</span></h2>
+          <div class="seg" id="fanModeSeg">
+            <button type="button" data-mode="auto" class="active">智能自动</button>
+            <button type="button" data-mode="manual">手动定速</button>
+          </div>
+        </div>
+
+        <div class="fan-grid">
+          <!-- Left: Live Gauges -->
+          <div class="fan-cluster">
+            <div class="fan-pair">
+              <div class="fan-unit">
+                <svg class="fan-svg stopped" id="fanSvgLeft" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.2"/>
+                  <g fill="currentColor">
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(72 32 32)"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(144 32 32)"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(216 32 32)"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(288 32 32)"/>
+                  </g>
+                  <circle cx="32" cy="32" r="7.4" fill="var(--surface)" stroke="currentColor" stroke-width="2.4"/>
+                  <circle cx="32" cy="32" r="2.8" fill="currentColor"/>
+                </svg>
+                <div class="fan-rpm" id="rpmLeft">--</div>
+                <div class="fan-lbl">左风扇 · RPM</div>
+              </div>
+              <div class="fan-unit">
+                <svg class="fan-svg stopped" id="fanSvgRight" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.2"/>
+                  <g fill="currentColor">
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(72 32 32)"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(144 32 32)"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(216 32 32)"/>
+                    <path d="M34.5 25.2C39.5 19.5 43.2 14.5 41 9.6C38.6 5.2 30.8 5.4 26.8 9.2C23.8 12.2 24.2 19.2 26.8 26.6Z" transform="rotate(288 32 32)"/>
+                  </g>
+                  <circle cx="32" cy="32" r="7.4" fill="var(--surface)" stroke="currentColor" stroke-width="2.4"/>
+                  <circle cx="32" cy="32" r="2.8" fill="currentColor"/>
+                </svg>
+                <div class="fan-rpm" id="rpmRight">--</div>
+                <div class="fan-lbl">右风扇 · RPM</div>
+              </div>
+            </div>
+
+            <div class="pwm-bar-wrap">
+              <div class="pwm-bar-hd"><span>当前风速输出</span><span id="pwmNowText">--</span></div>
+              <div class="pwm-track"><div class="pwm-fill" id="pwmFill" style="width:0%"></div></div>
+            </div>
+
+            <div class="temp-strip">
+              <div class="temp-box"><div class="k">CPU 温度</div><div class="v" id="cpuTemp">-- °C</div></div>
+              <div class="temp-box"><div class="k">硬盘最高温</div><div class="v" id="hddTemp">-- °C</div></div>
+              <div class="temp-box"><div class="k">主板温度</div><div class="v" id="mbTemp">-- °C</div></div>
+            </div>
+          </div>
+
+          <!-- Right: Auto Curve or Manual Slider -->
+          <div class="fan-right">
+            <!-- Auto Panel -->
+            <div id="fanAutoView" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <span style="font-size:0.84rem;color:var(--ink2);font-weight:600;">温控预设</span>
+                <div class="seg" id="presetSeg">
+                  <button type="button" data-preset="silent">静音</button>
+                  <button type="button" data-preset="balanced">均衡</button>
+                  <button type="button" data-preset="cooling">散热</button>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <svg id="curveChart" viewBox="0 0 420 148" aria-label="温控曲线图"></svg>
+              </div>
+
+              <details class="drawer" id="curveDrawer">
+                <summary>自定义温控曲线与报警阈值</summary>
+                <div class="drawer-body">
+                  <table class="curve">
+                    <thead><tr><th>档位</th><th>CPU ≥ (°C)</th><th>硬盘 ≥ (°C)</th><th>风速 (0-255)</th></tr></thead>
+                    <tbody id="curveBody"></tbody>
+                  </table>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:0.82rem;">
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                      <input type="checkbox" id="allowStopChk" />
+                      <span>低温允许停转</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:5px;">
+                      防抖温差 <input type="number" id="hystInput" min="0" max="10" /> °C
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:5px;">
+                      报警 CPU <input type="number" id="alarmCpuInput" min="60" max="105" /> / 盘 <input type="number" id="alarmHddInput" min="40" max="75" /> °C
+                    </label>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="button" class="chip primary" id="saveCurveBtn">应用曲线</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Manual Panel -->
+            <div id="fanManualView" style="display:none;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;">
+                <span style="font-size:0.85rem;color:var(--ink2);font-weight:600;">手动风速</span>
+                <span style="font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;" id="manualReadout">100 <small style="font-size:0.78rem;color:var(--muted);font-weight:600;">(39%)</small></span>
+              </div>
+              <input type="range" id="manualSlider" min="0" max="255" value="100" />
+              <div class="chip-row">
+                <button type="button" class="chip quick-pwm" data-pwm="0">停转</button>
+                <button type="button" class="chip quick-pwm" data-pwm="25">微风</button>
+                <button type="button" class="chip quick-pwm" data-pwm="45">静音</button>
+                <button type="button" class="chip quick-pwm" data-pwm="75">柔和</button>
+                <button type="button" class="chip quick-pwm" data-pwm="100">默认</button>
+                <button type="button" class="chip quick-pwm" data-pwm="160">强冷</button>
+                <button type="button" class="chip quick-pwm" data-pwm="255">满速</button>
+              </div>
+              <div style="font-size:0.78rem;color:var(--muted);">
+                从停转启动至低速时会自动短暂助推，确保风扇稳定运转。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact Bottom Settings: Buzzer + Power/Firmware -->
+      <div class="split-2">
+        <section class="panel">
+          <div class="panel-hd">
+            <h2>蜂鸣器</h2>
+          </div>
+          <div>
+            <div class="switch-row">
+              <div class="switch-label">
+                <strong>高温报警</strong>
+                <span>温度过高时响铃提醒</span>
+              </div>
+              <label class="sw"><input type="checkbox" role="switch" id="bzAlarmSw" /></label>
+            </div>
+            <div class="switch-row">
+              <div class="switch-label">
+                <strong>启动提示音</strong>
+                <span>服务启动完成时轻响一声</span>
+              </div>
+              <label class="sw"><input type="checkbox" role="switch" id="bzStartSw" /></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-hd">
+            <h2>电源与启动设置</h2>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="pill-tag" id="biosStatePill">未同步</span>
+              <button type="button" class="chip" id="biosSyncBtn" style="padding:3px 10px;font-size:0.74rem;" title="预约下次重启只读同步一次当前主板设置">同步</button>
+            </div>
+          </div>
+          <div>
+            <div class="switch-row stack-sm">
+              <div class="switch-label">
+                <strong>来电自启</strong>
+                <span id="biosPlDesc">正在读取...</span>
+              </div>
+              <div class="seg" id="biosPlSeg">
+                <button type="button" data-pl="off">关机</button>
+                <button type="button" data-pl="on">开机</button>
+                <button type="button" data-pl="last">上次状态</button>
+              </div>
+            </div>
+            <div class="switch-row">
+              <div class="switch-label">
+                <strong>网络唤醒 (WOL)</strong>
+                <span id="biosWolDesc">允许关机后通过网络远程唤醒</span>
+              </div>
+              <label class="sw"><input type="checkbox" role="switch" id="biosWolSw" /></label>
+            </div>
+            <div class="switch-row">
+              <div class="switch-label">
+                <strong>内置 eMMC 存储</strong>
+                <span id="biosEmmcDesc">关闭后重启隐藏主板自带 8GB 存储</span>
+              </div>
+              <label class="sw"><input type="checkbox" role="switch" id="biosEmmcSw" /></label>
+            </div>
+          </div>
+
+          <div class="bios-banner info" id="biosInitBanner">
+            <div class="bios-banner-txt">
+              <strong>首次使用建议先同步当前主板状态</strong>
+              <span>可直接切换上方开关，或点右侧按钮仅读取当前设置（重启一次自动完成）。</span>
+            </div>
+            <div class="bios-actions">
+              <button type="button" class="chip primary" id="biosInitSyncBtn">同步状态</button>
+            </div>
+          </div>
+
+          <div class="bios-banner" id="biosPendingBanner">
+            <div class="bios-banner-txt">
+              <strong>以下设置将在重启后生效</strong>
+              <span id="biosPendingSummary">--</span>
+            </div>
+            <div class="bios-actions">
+              <button type="button" class="chip" id="biosCancelBtn">撤销</button>
+              <button type="button" class="chip danger" id="biosRebootBtn">重启生效</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== PAGE 2: HARDWARE SENSORS ==================== -->
+    <main class="page" id="page-sensors">
+      <section class="panel">
+        <div class="panel-hd">
+          <h2>实时传感器</h2>
+          <span style="font-size:0.78rem;color:var(--muted);">每 2 秒自动刷新</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="k">处理器功耗</div>
+            <div class="v" id="sKpiPkgW">-- W</div>
+            <div class="s" id="sKpiSubW">核心 -- W · 内存 -- W</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="k">CPU 温度</div>
+            <div class="v" id="sKpiCpuT">-- °C</div>
+            <div class="s" id="sKpiCpuCrit">核心0 -- / 核心1 -- °C</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="k">核显 / 主板温度</div>
+            <div class="v" id="sKpiGpuT">-- °C</div>
+            <div class="s" id="sKpiAcpiT">主板 -- °C</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="k">主板电池</div>
+            <div class="v" id="sKpiVbat">-- V</div>
+            <div class="s" id="sKpiVbatSub">读取中...</div>
+          </div>
+        </div>
+
+        <div class="wave-grid">
+          <div class="wave-card">
+            <div class="wave-hd">
+              <span>实时功耗趋势 (W)</span>
+              <span class="legend">
+                <span><i style="background:var(--accent)"></i>总功耗</span>
+                <span><i style="background:#8b5cf6"></i>核心</span>
+              </span>
+            </div>
+            <svg id="powerWaveSvg" viewBox="0 0 380 132" aria-label="实时功耗曲线"></svg>
+          </div>
+          <div class="wave-card">
+            <div class="wave-hd">
+              <span>实时温度趋势 (°C)</span>
+              <span class="legend">
+                <span><i style="background:var(--warn)"></i>CPU</span>
+                <span><i style="background:#14b8a6"></i>核显</span>
+                <span><i style="background:var(--accent)"></i>主板</span>
+              </span>
+            </div>
+            <svg id="tempWaveSvg" viewBox="0 0 380 132" aria-label="实时温度曲线"></svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="split-2">
+        <section class="panel">
+          <div class="panel-hd">
+            <h2>处理器功耗</h2>
+            <span class="pill-tag" id="raplTag">实时</span>
+          </div>
+          <div class="meter-list" id="raplList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-hd">
+            <h2>温度与频率</h2>
+          </div>
+          <div class="meter-list" id="tempFreqList"></div>
+        </section>
+      </div>
+
+      <div class="split-2">
+        <section class="panel">
+          <div class="panel-hd">
+            <h2>主板电压</h2>
+            <span class="pill-tag" id="voltTag">正常</span>
+          </div>
+          <div class="meter-list" id="voltList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-hd">
+            <h2>风扇与硬盘</h2>
+            <span class="pill-tag" id="sensorFanTag">双风扇</span>
+          </div>
+          <div class="sensor-kv-grid" id="sensorThermalGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== PAGE 3: HARDWARE DIAGNOSTICS ==================== -->
+    <main class="page" id="page-diag">
+      <section class="panel">
+        <div class="panel-hd">
+          <h2>前面板指示灯测试</h2>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:0.78rem;color:var(--muted);">时长</span>
+            <div class="seg" id="diagDurSeg">
+              <button type="button" data-dur="3">3 秒</button>
+              <button type="button" data-dur="5" class="active">5 秒</button>
+              <button type="button" data-dur="10">10 秒</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-grid">
+          <div class="diag-group">
+            <h3>状态灯与网络灯</h3>
+            <div class="chip-row">
+              <button type="button" class="chip led-test" data-target="sys_white">状态白常亮</button>
+              <button type="button" class="chip led-test" data-target="sys_breath">状态白呼吸</button>
+              <button type="button" class="chip led-test" data-target="sys_blink">状态白闪烁</button>
+              <button type="button" class="chip orange led-test" data-target="sys_orange">状态橙灯</button>
+              <button type="button" class="chip led-test" data-target="lan_white">网络白灯</button>
+              <button type="button" class="chip blue led-test" data-target="lan_blue">网络蓝灯</button>
+              <button type="button" class="chip led-test" data-target="all_off">全灯熄灭</button>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <h3>盘位白灯（仅已插盘槽位可亮）</h3>
+            <div class="chip-row">
+              <button type="button" class="chip led-test" data-target="disk1_white">盘位 1 白</button>
+              <button type="button" class="chip led-test" data-target="disk2_white">盘位 2 白</button>
+              <button type="button" class="chip led-test" data-target="disk3_white">盘位 3 白</button>
+              <button type="button" class="chip led-test" data-target="disk4_white">盘位 4 白</button>
+              <button type="button" class="chip led-test" data-target="disk5_white">盘位 5 白</button>
+              <button type="button" class="chip led-test" data-target="all_disk_white">全部白灯</button>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <h3>盘位橙灯</h3>
+            <div class="chip-row">
+              <button type="button" class="chip orange led-test" data-target="disk1_orange">盘位 1 橙</button>
+              <button type="button" class="chip orange led-test" data-target="disk2_orange">盘位 2 橙</button>
+              <button type="button" class="chip orange led-test" data-target="disk3_orange">盘位 3 橙</button>
+              <button type="button" class="chip orange led-test" data-target="disk4_orange">盘位 4 橙</button>
+              <button type="button" class="chip orange led-test" data-target="disk5_orange">盘位 5 橙</button>
+              <button type="button" class="chip orange led-test" data-target="all_disk_orange">全部橙灯</button>
+            </div>
+          </div>
+
+          <div class="diag-group">
+            <h3>蜂鸣器测试</h3>
+            <div class="chip-row">
+              <button type="button" class="chip beep-test" data-freq="954" data-dur="120" data-rep="1">短滴一声</button>
+              <button type="button" class="chip beep-test" data-freq="1046" data-dur="100" data-rep="2">提示双滴</button>
+              <button type="button" class="chip beep-test" data-freq="1400" data-dur="180" data-rep="3">报警三连</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:4px;font-size:0.8rem;color:var(--ink2);">
+              <span>频率 <strong id="cusFreqTxt">1000</strong> Hz</span>
+              <input type="range" id="cusFreqSlider" min="300" max="3000" step="50" value="1000" style="flex:1;" />
+              <button type="button" class="chip primary" id="cusBeepBtn">试响</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-hd">
+          <h2>设备信息与状态 <span class="pill-tag ok" id="devVerifyPill">机型已校验</span></h2>
+          <button type="button" class="chip" id="diagRefreshBtn">刷新</button>
+        </div>
+        <div class="probe-list" id="probeList"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="confirm-dlg" id="biosRebootDlg">
+    <h3>确认重启并应用设置？</h3>
+    <p>设备将重启并自动完成固件设置，全程约 40 秒，期间会短暂断开连接：</p>
+    <div class="dlg-list" id="biosDlgList">--</div>
+    <div class="dlg-foot">
+      <button type="button" class="chip" id="biosDlgCancel">取消</button>
+      <button type="button" class="chip danger" id="biosDlgConfirm">立即重启</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const BASE = (() => {
+      let p = window.location.pathname;
+      if (p.endsWith("/index.html")) p = p.slice(0, -11);
+      if (p.endsWith("/")) p = p.slice(0, -1);
+      return p;
+    })();
+
+    const PRESETS = {
+      silent: {
+        allow_stop: true, hysteresis: 3, alarm_cpu: 90, alarm_hdd: 58,
+        curve: [{cpu:48,hdd:38,pwm:0},{cpu:56,hdd:43,pwm:40},{cpu:66,hdd:48,pwm:85},{cpu:76,hdd:53,pwm:150},{cpu:85,hdd:57,pwm:255}]
+      },
+      balanced: {
+        allow_stop: false, hysteresis: 2, alarm_cpu: 88, alarm_hdd: 56,
+        curve: [{cpu:45,hdd:36,pwm:40},{cpu:55,hdd:42,pwm:75},{cpu:65,hdd:47,pwm:120},{cpu:75,hdd:52,pwm:180},{cpu:84,hdd:56,pwm:255}]
+      },
+      cooling: {
+        allow_stop: false, hysteresis: 2, alarm_cpu: 85, alarm_hdd: 54,
+        curve: [{cpu:40,hdd:33,pwm:80},{cpu:50,hdd:39,pwm:120},{cpu:60,hdd:44,pwm:165},{cpu:70,hdd:49,pwm:215},{cpu:80,hdd:53,pwm:255}]
+      }
+    };
+
+    let lastData = null;
+    let selectedSlot = null;
+    let curveDirty = false;
+    let diagDur = 5;
+    let toastTimer = null;
+    let activePage = "control";
+    let pollTimer = null;
+    const MAX_HIST = 40;
+    const sensorHist = { pkgW: [], coreW: [], cpuT: [], gpuT: [], acpiT: [] };
+
+    // Ensure chassis image loads reliably under reverse proxy prefix with or without trailing slash
+    document.getElementById("chassisImg").src = BASE + "/chassis.webp?v=153";
+
+    function renderBayDetail() {
+      const box = document.getElementById("bayDetail");
+      const hint = document.getElementById("bayHint");
+      document.querySelectorAll(".bay-slot").forEach(el => {
+        el.classList.toggle("selected", Number(el.dataset.slot) === selectedSlot);
+      });
+      if (!selectedSlot || !lastData || !lastData.telemetry) {
+        box.classList.remove("show");
+        hint.style.display = "";
+        return;
+      }
+      const d = (lastData.telemetry.disks || []).find(x => x.slot === selectedSlot);
+      document.getElementById("bdSlot").textContent = `盘位 ${selectedSlot}`;
+      const tagsEl = document.getElementById("bdTags");
+      const modelEl = document.getElementById("bdModel");
+      if (!d || !d.present) {
+        tagsEl.innerHTML = `<span class="bay-tag" style="color:#94a3b8;">空槽位</span>`;
+        modelEl.textContent = "未安装硬盘";
+      } else {
+        const sizeLabel = d.size_gb >= 1000 ? (d.size_gb / 1000).toFixed(1) + " TB" : Math.round(d.size_gb) + " GB";
+        const stateLabel = d.standby ? "休眠中" : (d.temp !== null ? `${d.temp.toFixed(1)} °C` : "在线");
+        tagsEl.innerHTML = `
+          <span class="bay-tag">${d.is_ssd ? "SSD" : "HDD"}</span>
+          <span class="bay-tag">${sizeLabel}</span>
+          <span class="bay-tag">${stateLabel}</span>
+        `;
+        modelEl.textContent = d.model || "";
+      }
+      box.classList.add("show");
+      hint.style.display = "none";
+    }
+
+    document.querySelectorAll(".bay-slot").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const slot = Number(btn.dataset.slot);
+        selectedSlot = (selectedSlot === slot) ? null : slot;
+        renderBayDetail();
+      });
+    });
+    document.getElementById("bdClose").addEventListener("click", () => {
+      selectedSlot = null;
+      renderBayDetail();
+    });
+
+    function pushHist(arr, v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return;
+      arr.push(Number(v));
+      if (arr.length > MAX_HIST) arr.shift();
+    }
+
+    function schedulePoll() {
+      clearInterval(pollTimer);
+      pollTimer = setInterval(() => refresh(false), activePage === "sensors" ? 2000 : 4000);
+    }
+
+    function renderWaveSVG(svgId, series, opts) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const W = 380, H = 132, padL = 34, padR = 10, padT = 12, padB = 18;
+      const allVals = series.flatMap(s => s.data).filter(v => Number.isFinite(v));
+      if (!allVals.length) {
+        svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" fill-opacity="0.4" font-size="11">正在等待传感器采样...</text>`;
+        return;
+      }
+      let minV = opts.minV !== undefined ? opts.minV : Math.min(...allVals);
+      let maxV = Math.max(...allVals, opts.minMax || 1);
+      if (opts.padTop) maxV = Math.ceil((maxV + opts.padTop) * 10) / 10;
+      if (maxV - minV < (opts.minSpan || 1)) maxV = minV + (opts.minSpan || 1);
+
+      const xOf = (idx, len) => {
+        if (len <= 1) return W - padR;
+        const slots = Math.max(len - 1, 1);
+        return padL + (idx / slots) * (W - padL - padR);
+      };
+      const yOf = v => padT + (1 - (Math.max(minV, Math.min(maxV, v)) - minV) / (maxV - minV)) * (H - padT - padB);
+
+      let grid = "";
+      [0, 0.5, 1].forEach(r => {
+        const val = minV + (maxV - minV) * r;
+        const y = yOf(val).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${padL-5}" y="${Number(y)+3}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="9">${opts.fmt(val)}</text>`;
+      });
+
+      let paths = "";
+      series.forEach((s, si) => {
+        const d = s.data;
+        if (!d.length) return;
+        const pts = d.map((v, i) => [xOf(i, d.length), yOf(v)]);
+        const lineD = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        if (si === 0 && opts.fillFirst && pts.length > 1) {
+          const areaD = `${lineD} L${pts[pts.length-1][0].toFixed(1)},${(H-padB).toFixed(1)} L${pts[0][0].toFixed(1)},${(H-padB).toFixed(1)} Z`;
+          paths += `<path d="${areaD}" fill="${s.color}" fill-opacity="0.14"/>`;
+        }
+        paths += `<path d="${lineD}" fill="none" stroke="${s.color}" stroke-width="${si === 0 ? 2.1 : 1.6}" stroke-linejoin="round" stroke-linecap="round"/>`;
+        const last = pts[pts.length - 1];
+        paths += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" fill="${s.color}"/>`;
+      });
+
+      svg.innerHTML = grid + paths;
+    }
+
+    function renderSensorsPage(t) {
+      const s = t.sensors || {};
+      const temps = s.temps || {};
+      const freqs = s.freqs || {};
+      const pwr = s.power || {};
+      const volts = s.voltages || {};
+
+      // Push history points
+      if (pwr.supported) {
+        pushHist(sensorHist.pkgW, pwr.package_w);
+        pushHist(sensorHist.coreW, pwr.core_w);
+      }
+      pushHist(sensorHist.cpuT, temps.pkg ?? t.cpu_temp);
+      pushHist(sensorHist.gpuT, temps.gpu);
+      pushHist(sensorHist.acpiT, temps.acpi);
+
+      // KPIs
+      document.getElementById("sKpiPkgW").textContent = pwr.supported ? `${pwr.package_w.toFixed(2)} W` : "不支持";
+      document.getElementById("sKpiSubW").textContent = pwr.supported
+        ? `核心 ${pwr.core_w.toFixed(2)} W · 内存 ${pwr.dram_w.toFixed(2)} W`
+        : "不可用";
+
+      const pkgT = temps.pkg ?? t.cpu_temp;
+      document.getElementById("sKpiCpuT").textContent = pkgT != null ? `${pkgT.toFixed(1)} °C` : "-- °C";
+      document.getElementById("sKpiCpuCrit").textContent =
+        `核心0 ${temps.core0 != null ? temps.core0.toFixed(0) : "--"}°C · 核心1 ${temps.core1 != null ? temps.core1.toFixed(0) : "--"}°C`;
+
+      document.getElementById("sKpiGpuT").textContent = temps.gpu != null ? `${temps.gpu.toFixed(1)} °C` : "-- °C";
+      document.getElementById("sKpiAcpiT").textContent = `主板 ${temps.acpi != null ? temps.acpi.toFixed(1) + " °C" : "--"}`;
+
+      if (volts.supported) {
+        const vb = volts.vbat_v;
+        const lowBat = vb < 2.7;
+        const vbEl = document.getElementById("sKpiVbat");
+        vbEl.textContent = `${vb.toFixed(2)} V`;
+        vbEl.style.color = lowBat ? "var(--warn)" : "";
+        document.getElementById("sKpiVbatSub").textContent = lowBat ? "电压偏低，建议更换电池" : "电量正常";
+      } else {
+        document.getElementById("sKpiVbat").textContent = "-- V";
+        document.getElementById("sKpiVbatSub").textContent = "无法读取";
+      }
+
+      // Live Waves
+      renderWaveSVG("powerWaveSvg", [
+        { color: "var(--accent)", data: sensorHist.pkgW },
+        { color: "#8b5cf6", data: sensorHist.coreW }
+      ], { minV: 0, minMax: 4, padTop: 0.6, minSpan: 2, fillFirst: true, fmt: v => v.toFixed(1) + "W" });
+
+      renderWaveSVG("tempWaveSvg", [
+        { color: "var(--warn)", data: sensorHist.cpuT },
+        { color: "#14b8a6", data: sensorHist.gpuT },
+        { color: "var(--accent)", data: sensorHist.acpiT }
+      ], { minV: 15, minMax: 45, padTop: 5, minSpan: 15, fillFirst: false, fmt: v => Math.round(v) + "°" });
+
+      // Processor power breakdown
+      const raplScale = Math.max(6.0, (pwr.package_w || 0) * 1.25);
+      document.getElementById("raplTag").textContent = pwr.supported ? "实时" : "不可用";
+      const raplItems = [
+        { name: "总功耗", sub: "", val: pwr.package_w || 0, cls: "" },
+        { name: "计算核心", sub: "", val: pwr.core_w || 0, cls: "purple" },
+        { name: "核显", sub: "", val: pwr.uncore_w || 0, cls: "teal" },
+        { name: "内存", sub: "", val: pwr.dram_w || 0, cls: "ok" }
+      ];
+      document.getElementById("raplList").innerHTML = pwr.supported
+        ? raplItems.map(it => {
+            const pct = Math.min(100, Math.max(0, (it.val / raplScale) * 100));
+            return `
+              <div class="meter-row">
+                <div class="meter-top">
+                  <div><span class="name">${it.name}</span>${it.sub ? `<span class="sub">${it.sub}</span>` : ""}</div>
+                  <div class="val">${it.val.toFixed(2)} W</div>
+                </div>
+                <div class="meter-track"><div class="meter-fill ${it.cls}" style="width:${pct.toFixed(1)}%"></div></div>
+              </div>`;
+          }).join("")
+        : `<div style="font-size:0.84rem;color:var(--muted);">当前设备不支持功耗读取。</div>`;
+
+      // Detailed Temps & Frequencies
+      const c0f = (freqs.cpu_mhz && freqs.cpu_mhz[0] > 0) ? `${freqs.cpu_mhz[0]} MHz` : "--";
+      const c1f = (freqs.cpu_mhz && freqs.cpu_mhz[1] > 0) ? `${freqs.cpu_mhz[1]} MHz` : "--";
+      const gf = freqs.gpu_mhz >= 0 ? `${freqs.gpu_mhz} MHz` : "--";
+      const crit = temps.cpu_crit || 105;
+      const tfRows = [
+        { name: "CPU 封装", sub: "", t: temps.pkg ?? t.cpu_temp, max: crit },
+        { name: "CPU 核心 0", sub: c0f, t: temps.core0, max: crit },
+        { name: "CPU 核心 1", sub: c1f, t: temps.core1, max: crit },
+        { name: "核显", sub: gf, t: temps.gpu, max: 95 },
+        { name: "主板", sub: "", t: temps.acpi, max: 85 }
+      ];
+      document.getElementById("tempFreqList").innerHTML = tfRows.map(r => {
+        const has = r.t != null;
+        const pct = has ? Math.min(100, Math.max(4, (r.t / r.max) * 100)) : 0;
+        const cls = !has ? "" : (r.t >= 75 ? "warn" : (r.t >= 55 ? "" : "ok"));
+        return `
+          <div class="meter-row">
+            <div class="meter-top">
+              <div><span class="name">${r.name}</span>${r.sub ? `<span class="sub">${r.sub}</span>` : ""}</div>
+              <div class="val">${has ? r.t.toFixed(1) + " °C" : "--"}</div>
+            </div>
+            <div class="meter-track"><div class="meter-fill ${cls}" style="width:${pct.toFixed(1)}%"></div></div>
+          </div>`;
+      }).join("");
+
+      // Voltages
+      document.getElementById("voltTag").textContent = volts.supported ? "正常" : "不可用";
+      const vRails = [
+        { name: "主板 3.3V", val: volts.avcc3_v, min: 2.8, max: 3.8, safeLo: 3.135, safeHi: 3.465, nom: "标称 3.3V" },
+        { name: "待机 3.3V", val: volts.vsb3_v, min: 2.8, max: 3.8, safeLo: 3.135, safeHi: 3.465, nom: "标称 3.3V" },
+        { name: "主板电池", val: volts.vbat_v, min: 2.2, max: 3.5, safeLo: 2.75, safeHi: 3.35, nom: "正常 ≥ 2.75V" }
+      ];
+      document.getElementById("voltList").innerHTML = volts.supported
+        ? vRails.map(vr => {
+            const ok = vr.val >= vr.safeLo && vr.val <= vr.safeHi;
+            const pct = Math.min(98, Math.max(2, ((vr.val - vr.min) / (vr.max - vr.min)) * 100));
+            const sL = ((vr.safeLo - vr.min) / (vr.max - vr.min)) * 100;
+            const sW = ((vr.safeHi - vr.safeLo) / (vr.max - vr.min)) * 100;
+            return `
+              <div class="volt-row">
+                <div class="meter-top">
+                  <div><span class="name">${vr.name}</span><span class="sub">${vr.nom}</span></div>
+                  <div class="val" style="color:${ok ? "var(--ink)" : "var(--warn)"}">${vr.val.toFixed(2)} V</div>
+                </div>
+                <div class="volt-rail">
+                  <div class="volt-safe" style="left:${sL.toFixed(1)}%;width:${sW.toFixed(1)}%"></div>
+                  <div class="volt-pin ${ok ? "" : "warn"}" style="left:${pct.toFixed(1)}%"></div>
+                </div>
+              </div>`;
+          }).join("")
+        : `<div style="font-size:0.84rem;color:var(--muted);">无法读取电压信息。</div>`;
+
+      // Fans & Present Disk Temps (facing front panel: Left = FAN2 rpm[1], Right = FAN1 rpm[0])
+      const rLeft = t.fans.rpm[1] || 0, rRight = t.fans.rpm[0] || 0;
+      const pwm = t.fans.pwm[0] ?? t.target_pwm ?? 0;
+      document.getElementById("sensorFanTag").textContent = `${Math.round(pwm*100/255)}%`;
+      const cards = [
+        `<div class="sensor-kv"><div class="k">左风扇</div><div class="v">${rLeft} RPM</div><div class="s">风速 ${Math.round(pwm*100/255)}%</div></div>`,
+        `<div class="sensor-kv"><div class="k">右风扇</div><div class="v">${rRight} RPM</div><div class="s">风速 ${Math.round(pwm*100/255)}%</div></div>`
+      ];
+      (t.disks || []).filter(d => d.present).forEach(d => {
+        const tv = d.standby ? "休眠中" : (d.temp !== null ? `${d.temp.toFixed(1)} °C` : "无温感");
+        cards.push(`<div class="sensor-kv"><div class="k">盘位 ${d.slot} · ${d.is_ssd ? "SSD" : "HDD"}</div><div class="v">${tv}</div><div class="s" title="${d.model}">${d.model || d.device}</div></div>`);
+      });
+      document.getElementById("sensorThermalGrid").innerHTML = cards.join("");
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    async function apiGet(path) {
+      const r = await fetch(BASE + path, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }
+
+    async function apiPost(path, body) {
+      const r = await fetch(BASE + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {})
+      });
+      const d = await r.json().catch(() => ({ ok: false, error: `HTTP ${r.status}` }));
+      if (!r.ok || d.ok === false) throw new Error(d.error || `HTTP ${r.status}`);
+      return d;
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activePage = btn.dataset.page;
+        document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === `page-${activePage}`));
+        schedulePoll();
+        if (activePage === "sensors") refresh(false);
+      });
+    });
+
+    function setFanSpin(svgEl, rpm) {
+      if (!rpm || rpm <= 0) {
+        svgEl.classList.add("stopped");
+        svgEl.style.removeProperty("--spin-dur");
+      } else {
+        svgEl.classList.remove("stopped");
+        const dur = Math.max(0.28, Math.min(2.6, 1200 / rpm));
+        svgEl.style.setProperty("--spin-dur", `${dur.toFixed(2)}s`);
+      }
+    }
+
+    function renderCurveSVG(curve, cpuTemp) {
+      const svg = document.getElementById("curveChart");
+      const pts = [...(curve || [])].sort((a, b) => a.cpu - b.cpu);
+      if (!pts.length) return;
+      const W = 420, H = 148, padL = 34, padR = 14, padT = 18, padB = 24;
+      const minT = 25, maxT = 95;
+      const xOf = t => padL + ((Math.max(minT, Math.min(maxT, t)) - minT) / (maxT - minT)) * (W - padL - padR);
+      const yOf = p => padT + (1 - Math.max(0, Math.min(255, p)) / 255) * (H - padT - padB);
+
+      let grid = "";
+      [0, 128, 255].forEach(p => {
+        const y = yOf(p).toFixed(1);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="3 3"/>`;
+        grid += `<text x="${padL-6}" y="${Number(y)+3}" text-anchor="end" fill="currentColor" fill-opacity="0.45" font-size="9">${Math.round(p*100/255)}%</text>`;
+      });
+      [30, 50, 70, 90].forEach(t => {
+        const x = xOf(t).toFixed(1);
+        grid += `<text x="${x}" y="${H-6}" text-anchor="middle" fill="currentColor" fill-opacity="0.45" font-size="9">${t}°C</text>`;
+      });
+
+      const poly = [];
+      poly.push([xOf(minT), yOf(pts[0].pwm)]);
+      pts.forEach(pt => poly.push([xOf(pt.cpu), yOf(pt.pwm)]));
+      poly.push([xOf(maxT), yOf(pts[pts.length - 1].pwm)]);
+
+      const lineD = poly.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${xOf(maxT).toFixed(1)},${yOf(0).toFixed(1)} L${xOf(minT).toFixed(1)},${yOf(0).toFixed(1)} Z`;
+
+      const dots = pts.map(pt =>
+        `<circle cx="${xOf(pt.cpu).toFixed(1)}" cy="${yOf(pt.pwm).toFixed(1)}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>CPU ${pt.cpu}°C / 盘 ${pt.hdd}°C -> PWM ${pt.pwm}</title></circle>`
+      ).join("");
+
+      let curLine = "";
+      if (cpuTemp !== null && cpuTemp !== undefined) {
+        const cxNum = xOf(cpuTemp);
+        const cx = cxNum.toFixed(1);
+        const anchor = cxNum < padL + 28 ? "start" : (cxNum > W - padR - 28 ? "end" : "middle");
+        const tx = anchor === "start" ? (cxNum + 3).toFixed(1) : (anchor === "end" ? (cxNum - 3).toFixed(1) : cx);
+        curLine = `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H-padB}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="3 2"/>
+                   <text x="${tx}" y="${padT-5}" text-anchor="${anchor}" fill="var(--ok)" font-size="9" font-weight="700">当前 ${cpuTemp.toFixed(0)}°C</text>`;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="cGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <path d="${areaD}" fill="url(#cGrad)"/>
+        <path d="${lineD}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
+        ${curLine}
+        ${dots}
+      `;
+    }
+
+    function renderCurveTable(curve) {
+      const tb = document.getElementById("curveBody");
+      tb.innerHTML = "";
+      (curve || []).forEach((pt, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${idx + 1}</td>
+          <td><input type="number" class="c-cpu" min="25" max="100" value="${pt.cpu}"></td>
+          <td><input type="number" class="c-hdd" min="20" max="70" value="${pt.hdd}"></td>
+          <td><input type="number" class="c-pwm" min="0" max="255" value="${pt.pwm}"></td>
+        `;
+        tr.querySelectorAll("input").forEach(i => i.addEventListener("input", () => { curveDirty = true; }));
+        tb.appendChild(tr);
+      });
+    }
+
+    function render(data, syncInputs = false) {
+      lastData = data;
+      const t = data.telemetry;
+      const c = data.config;
+
+      document.getElementById("verTag").textContent = "v" + (data.version || "1.5.3");
+      document.getElementById("liveDot").className = "live-dot";
+      document.getElementById("liveText").textContent = "服务运行中";
+
+      // Live Physical Front Panel LEDs + Summary Badge
+      const ledOn = !!c.led.enabled;
+      const sysCls = !ledOn ? "" :
+        t.sys_led_state === "overheat_orange" ? "o breath" :
+        t.sys_led_state === "breath" ? "w breath" :
+        t.sys_led_state === "off" ? "" : "w";
+      const lanCls = !ledOn ? "" : (t.lan_online ? "w" : "b breath");
+
+      document.getElementById("hwLedSys").className = "hw-led " + sysCls;
+      document.getElementById("hwLedLan").className = "hw-led " + lanCls;
+      document.getElementById("lampLanMini").className = "lamp " + (t.lan_online ? "w" : "b breath");
+
+      const disks = t.disks || [];
+      const presentCount = disks.filter(d => d.present).length;
+      const upIf = (t.ifaces || []).find(x => x.up);
+      const lanTxt = upIf ? `网络 ${upIf.speed > 0 ? upIf.speed + "M" : "已连接"}` : "网络离线";
+      document.getElementById("lanLabel").textContent = `${lanTxt} · 已装 ${presentCount}/5 盘`;
+
+      document.getElementById("ledMasterSw").checked = ledOn;
+      document.querySelectorAll("#sysModeSeg button").forEach(b => {
+        b.classList.toggle("active", b.dataset.sys === (c.led.sys_mode || "auto"));
+      });
+
+      // Live 5 Physical Bays & Disk LEDs (default shows only minimal live state; click for type/capacity/model)
+      for (let slot = 1; slot <= 5; slot++) {
+        const d = disks.find(x => x.slot === slot);
+        const slotEl = document.querySelector(`.bay-slot[data-slot="${slot}"]`);
+        const ledEl = document.getElementById(`hwLedDisk${slot}`);
+        const statEl = slotEl ? slotEl.querySelector(".bay-stat") : null;
+        if (!slotEl || !ledEl || !statEl) continue;
+
+        if (!d || !d.present) {
+          slotEl.className = "bay-slot empty" + (selectedSlot === slot ? " selected" : "");
+          statEl.textContent = "";
+          ledEl.className = "hw-led";
+        } else {
+          const dLedCls = !ledOn ? "" : (d.error ? "o breath" : "w");
+          ledEl.className = "hw-led " + dLedCls;
+          slotEl.className = "bay-slot present"
+            + (d.standby ? " standby" : "")
+            + (d.error ? " err" : "")
+            + (selectedSlot === slot ? " selected" : "");
+          statEl.textContent = d.standby
+            ? "休眠"
+            : (d.temp !== null ? `${d.temp.toFixed(0)}°C` : "在线");
+        }
+      }
+      renderBayDetail();
+
+      // Fans & Temps (facing front panel: Left = FAN2 rpm[1], Right = FAN1 rpm[0])
+      const rLeft = t.fans.rpm[1] || 0, rRight = t.fans.rpm[0] || 0;
+      const pwm = t.fans.pwm[0] ?? t.target_pwm ?? 0;
+      document.getElementById("rpmLeft").textContent = rLeft;
+      document.getElementById("rpmRight").textContent = rRight;
+      setFanSpin(document.getElementById("fanSvgLeft"), rLeft);
+      setFanSpin(document.getElementById("fanSvgRight"), rRight);
+      document.getElementById("pwmNowText").textContent = `${Math.round(pwm * 100 / 255)}% (${pwm})`;
+      document.getElementById("pwmFill").style.width = `${Math.round(pwm * 100 / 255)}%`;
+      document.getElementById("cpuTemp").textContent = t.cpu_temp !== null ? `${t.cpu_temp.toFixed(1)} °C` : "-- °C";
+      document.getElementById("hddTemp").textContent = t.hdd_max_temp !== null ? `${t.hdd_max_temp.toFixed(1)} °C` : "休眠/无";
+      const mbT = t.sensors && t.sensors.temps ? t.sensors.temps.acpi : null;
+      document.getElementById("mbTemp").textContent = mbT !== null && mbT !== undefined ? `${mbT.toFixed(1)} °C` : "-- °C";
+
+      const fPill = document.getElementById("fanStatusPill");
+      if (t.overheat) { fPill.textContent = "高温满速保护"; fPill.className = "pill-tag warn"; }
+      else if (c.fan.mode === "manual") { fPill.textContent = "手动定速"; fPill.className = "pill-tag"; }
+      else {
+        const pm = { silent: "静音", balanced: "均衡", cooling: "散热", custom: "自定义" };
+        fPill.textContent = `自动 · ${pm[c.fan.preset] || "自定义"}`;
+        fPill.className = "pill-tag ok";
+      }
+
+      const mode = c.fan.mode || "auto";
+      document.querySelectorAll("#fanModeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      document.getElementById("fanAutoView").style.display = mode === "auto" ? "flex" : "none";
+      document.getElementById("fanManualView").style.display = mode === "manual" ? "flex" : "none";
+      document.querySelectorAll("#presetSeg button").forEach(b => b.classList.toggle("active", b.dataset.preset === c.fan.preset));
+
+      renderCurveSVG(c.fan.curve, t.cpu_temp);
+
+      if (syncInputs || !curveDirty) {
+        renderCurveTable(c.fan.curve);
+        document.getElementById("allowStopChk").checked = !!c.fan.allow_stop;
+        document.getElementById("hystInput").value = c.fan.hysteresis ?? 2;
+        document.getElementById("alarmCpuInput").value = c.fan.alarm_cpu ?? 88;
+        document.getElementById("alarmHddInput").value = c.fan.alarm_hdd ?? 56;
+        const mp = c.fan.manual_pwm ?? 100;
+        document.getElementById("manualSlider").value = mp;
+        document.getElementById("manualReadout").innerHTML = `${mp} <small style="font-size:0.78rem;color:var(--muted);font-weight:600;">(${Math.round(mp*100/255)}%)</small>`;
+      }
+
+      // Buzzer Switches
+      document.getElementById("bzAlarmSw").checked = !!c.buzzer.alarm_overheat;
+      document.getElementById("bzStartSw").checked = !!c.buzzer.startup_beep;
+
+      // BIOS Firmware & Power Loss Controls
+      const bios = t.bios || {};
+      const plName = v => v === 0 ? "保持关机" : (v === 1 ? "自动开机" : (v === 3 ? "上次状态" : "未同步"));
+      const plKey  = v => v === 0 ? "off" : (v === 1 ? "on" : (v === 3 ? "last" : ""));
+      const hasState = !!bios.has_state && !(bios.result || "").startsWith("ERR_");
+      const effEmmc = bios.pend_emmc >= 0 ? bios.pend_emmc : (bios.emmc >= 0 ? bios.emmc : (bios.emmc_live ? 1 : 0));
+      const effWol  = bios.pend_wol  >= 0 ? bios.pend_wol  : (bios.wol  >= 0 ? bios.wol  : -1);
+      const effPl   = bios.pend_power_loss >= 0 ? bios.pend_power_loss : (bios.power_loss >= 0 ? bios.power_loss : -1);
+
+      const bPill = document.getElementById("biosStatePill");
+      if (bios.has_pending && bios.bootnext_armed) {
+        bPill.textContent = "待重启生效";
+        bPill.className = "pill-tag warn";
+      } else if ((bios.result || "").startsWith("ERR_")) {
+        bPill.textContent = "固件不匹配";
+        bPill.className = "pill-tag warn";
+      } else if (hasState) {
+        bPill.textContent = "已生效";
+        bPill.className = "pill-tag ok";
+      } else {
+        bPill.textContent = "未同步";
+        bPill.className = "pill-tag";
+      }
+
+      document.querySelectorAll("#biosPlSeg button").forEach(b => {
+        b.classList.toggle("active", effPl >= 0 && b.dataset.pl === plKey(effPl));
+      });
+      document.getElementById("biosPlDesc").textContent = bios.pend_power_loss >= 0
+        ? `${hasState ? "当前：" + plName(bios.power_loss) + " → " : ""}重启后设为${plName(bios.pend_power_loss)}`
+        : (hasState ? `当前：${plName(bios.power_loss)}` : "尚未同步，点击下方同步或直接选择目标模式");
+
+      document.getElementById("biosWolSw").checked = (effWol === 1);
+      document.getElementById("biosWolDesc").textContent = bios.pend_wol >= 0
+        ? `${hasState ? "当前：" + (bios.wol === 1 ? "已开启" : "已关闭") + " → " : ""}重启后${bios.pend_wol ? "开启" : "关闭"}`
+        : (hasState ? "允许关机后通过网络远程唤醒" : "尚未同步当前状态，切换即可预约设置");
+
+      const emmcSw = document.getElementById("biosEmmcSw");
+      emmcSw.checked = (effEmmc === 1);
+      emmcSw.disabled = !!bios.emmc_holds_os;
+      document.getElementById("biosEmmcDesc").textContent = bios.emmc_holds_os
+        ? "当前系统运行于此存储，已锁定保护"
+        : (bios.pend_emmc >= 0
+          ? `${hasState ? "当前：" + (bios.emmc === 1 ? "已开启" : "已关闭") + " → " : ""}重启后${bios.pend_emmc ? "开启" : "关闭"}`
+          : (bios.emmc_live ? "主板自带 8GB 存储，当前可见" : "主板自带 8GB 存储，已隐藏"));
+
+      const pendLines = [];
+      if (bios.pend_power_loss >= 0) pendLines.push(`来电自启：${hasState ? plName(bios.power_loss) + " → " : ""}${plName(bios.pend_power_loss)}`);
+      if (bios.pend_wol >= 0) pendLines.push(`网络唤醒：${hasState ? (bios.wol === 1 ? "开启" : "关闭") + " → " : ""}${bios.pend_wol ? "开启" : "关闭"}`);
+      if (bios.pend_emmc >= 0) pendLines.push(`内置 eMMC：${hasState ? (bios.emmc === 1 ? "开启" : "关闭") + " → " : ""}${bios.pend_emmc ? "开启" : "关闭"}`);
+      if (bios.pend_readonly) pendLines.push("仅读取并同步当前主板设置（不改写任何配置）");
+
+      const initBanner = document.getElementById("biosInitBanner");
+      const banner = document.getElementById("biosPendingBanner");
+      if (bios.has_pending && pendLines.length > 0) {
+        initBanner.classList.remove("show");
+        banner.classList.add("show");
+        document.getElementById("biosPendingSummary").textContent = pendLines.join(" ｜ ");
+        document.getElementById("biosDlgList").textContent = pendLines.join("\n");
+      } else {
+        banner.classList.remove("show");
+        initBanner.classList.toggle("show", !hasState);
+      }
+
+      // Diagnostics device info & status overview
+      const dev = data.device || {};
+      const dvPill = document.getElementById("devVerifyPill");
+      if (dev.verified && dev.sio_verified) {
+        dvPill.textContent = "联想 X1 · 校验通过";
+        dvPill.className = "pill-tag ok";
+      } else if (dev.verified) {
+        dvPill.textContent = "机型已校验";
+        dvPill.className = "pill-tag ok";
+      } else {
+        dvPill.textContent = "未校验";
+        dvPill.className = "pill-tag warn";
+      }
+      const modelFull = [dev.vendor, dev.model].filter(Boolean).join(" ") || "--";
+      const biosVerStr = dev.bios_version ? `${dev.bios_version}${dev.bios_date ? " (" + dev.bios_date + ")" : ""}` : "--";
+      const ifStr = (t.ifaces || []).map(x => `${x.name} ${x.up ? (x.speed>0?x.speed+"M":"已连接") : "未连接"}`).join(" · ") || "--";
+      document.getElementById("probeList").innerHTML = `
+        <div class="probe-item"><div class="k">设备型号</div><div class="v">${modelFull}</div></div>
+        <div class="probe-item"><div class="k">设备序列号</div><div class="v">${dev.serial || "--"}</div></div>
+        <div class="probe-item"><div class="k">主板版本</div><div class="v">${dev.board || "--"}</div></div>
+        <div class="probe-item"><div class="k">处理器</div><div class="v">${dev.cpu || "--"}</div></div>
+        <div class="probe-item"><div class="k">固件版本</div><div class="v">${biosVerStr}</div></div>
+        <div class="probe-item"><div class="k">应用版本</div><div class="v">v${data.version || "1.5.3"}</div></div>
+        <div class="probe-item"><div class="k">风扇转速</div><div class="v">左 ${rLeft} / 右 ${rRight} RPM (${Math.round(pwm*100/255)}%)</div></div>
+        <div class="probe-item"><div class="k">网口状态</div><div class="v">${ifStr}</div></div>
+        <div class="probe-item"><div class="k">来电自启</div><div class="v">${hasState ? plName(bios.power_loss) : "未同步"}</div></div>
+        <div class="probe-item"><div class="k">网络唤醒</div><div class="v">${hasState ? (bios.wol === 1 ? "已开启" : "已关闭") : "未同步"}</div></div>
+        <div class="probe-item"><div class="k">内置 eMMC</div><div class="v">${bios.emmc_live ? "已启用" : "已隐藏"}</div></div>
+      `;
+
+      // Sensors Page
+      renderSensorsPage(t);
+    }
+
+    async function refresh(syncInputs = false) {
+      try {
+        const d = await apiGet("/api/status");
+        render(d, syncInputs);
+      } catch (e) {
+        document.getElementById("liveDot").className = "live-dot err";
+        document.getElementById("liveText").textContent = "连接中断: " + e.message;
+      }
+    }
+
+    // --- Instant-save Controls ---
+    document.getElementById("ledMasterSw").addEventListener("change", async e => {
+      try {
+        await apiPost("/api/config", { led: { enabled: e.target.checked, night_enabled: false } });
+        toast(e.target.checked ? "面板指示灯已开启" : "面板指示灯已全部熄灭");
+        refresh(false);
+      } catch (err) { toast("操作失败: " + err.message); }
+    });
+
+    document.querySelectorAll("#sysModeSeg button").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const sys_mode = btn.dataset.sys;
+        try {
+          await apiPost("/api/config", { led: { sys_mode, night_enabled: false } });
+          toast("状态灯模式已更新");
+          refresh(false);
+        } catch (err) { toast("操作失败: " + err.message); }
+      });
+    });
+
+    document.querySelectorAll("#fanModeSeg button").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        try {
+          await apiPost("/api/config", { fan: { mode: btn.dataset.mode } });
+          toast(btn.dataset.mode === "auto" ? "已切换智能自动温控" : "已切换手动定速");
+          refresh(true);
+        } catch (err) { toast("切换失败: " + err.message); }
+      });
+    });
+
+    document.querySelectorAll("#presetSeg button").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const p = btn.dataset.preset;
+        const cfg = PRESETS[p];
+        if (!cfg) return;
+        try {
+          await apiPost("/api/config", { fan: { mode: "auto", preset: p, ...cfg } });
+          curveDirty = false;
+          toast(`已切换至「${btn.textContent}」温控预设`);
+          refresh(true);
+        } catch (err) { toast("切换失败: " + err.message); }
+      });
+    });
+
+    document.getElementById("saveCurveBtn").addEventListener("click", async () => {
+      const curve = [];
+      document.querySelectorAll("#curveBody tr").forEach(tr => {
+        curve.push({
+          cpu: Number(tr.querySelector(".c-cpu").value) || 50,
+          hdd: Number(tr.querySelector(".c-hdd").value) || 40,
+          pwm: Math.max(0, Math.min(255, Number(tr.querySelector(".c-pwm").value) || 0))
+        });
+      });
+      try {
+        await apiPost("/api/config", {
+          fan: {
+            mode: "auto",
+            preset: "custom",
+            allow_stop: document.getElementById("allowStopChk").checked,
+            hysteresis: Number(document.getElementById("hystInput").value) || 2,
+            alarm_cpu: Number(document.getElementById("alarmCpuInput").value) || 88,
+            alarm_hdd: Number(document.getElementById("alarmHddInput").value) || 56,
+            curve
+          }
+        });
+        curveDirty = false;
+        toast("自定义温控曲线已应用");
+        refresh(true);
+      } catch (err) { toast("保存失败: " + err.message); }
+    });
+
+    const mSlider = document.getElementById("manualSlider");
+    mSlider.addEventListener("input", e => {
+      const v = Number(e.target.value);
+      document.getElementById("manualReadout").innerHTML = `${v} <small style="font-size:0.78rem;color:var(--muted);font-weight:600;">(${Math.round(v*100/255)}%)</small>`;
+    });
+    async function setManualPwm(pwm) {
+      pwm = Number(pwm);
+      mSlider.value = pwm;
+      document.getElementById("manualReadout").innerHTML = `${pwm} <small style="font-size:0.78rem;color:var(--muted);font-weight:600;">(${Math.round(pwm*100/255)}%)</small>`;
+      try {
+        await apiPost("/api/fan/manual", { pwm });
+        toast(`风扇已设为 PWM ${pwm}`);
+        setTimeout(() => refresh(false), 1800);
+      } catch (err) { toast("调速失败: " + err.message); }
+    }
+    mSlider.addEventListener("change", e => setManualPwm(e.target.value));
+    document.querySelectorAll(".quick-pwm").forEach(b => b.addEventListener("click", () => setManualPwm(b.dataset.pwm)));
+
+    // Buzzer instant switches
+    async function saveBuzzer() {
+      try {
+        await apiPost("/api/config", {
+          buzzer: {
+            enabled: true,
+            alarm_overheat: document.getElementById("bzAlarmSw").checked,
+            startup_beep: document.getElementById("bzStartSw").checked
+          }
+        });
+        toast("蜂鸣器设置已保存");
+      } catch (err) { toast("保存失败: " + err.message); }
+    }
+    ["bzAlarmSw", "bzStartSw"].forEach(id => {
+      document.getElementById(id).addEventListener("change", saveBuzzer);
+    });
+
+    // BIOS Firmware Settings (Queue via UEFI BootNext)
+    async function queueBios(payload) {
+      try {
+        const r = await apiPost("/api/bios/queue", payload);
+        toast(r.message || "已更新 BIOS 待生效队列");
+        refresh(false);
+      } catch (err) {
+        toast("BIOS 预约失败: " + err.message);
+        refresh(false);
+      }
+    }
+
+    document.querySelectorAll("#biosPlSeg button").forEach(btn => {
+      btn.addEventListener("click", () => queueBios({ power_loss: btn.dataset.pl }));
+    });
+    document.getElementById("biosWolSw").addEventListener("change", e => {
+      queueBios({ wol: e.target.checked });
+    });
+    document.getElementById("biosEmmcSw").addEventListener("change", e => {
+      queueBios({ emmc: e.target.checked });
+    });
+    document.getElementById("biosSyncBtn").addEventListener("click", () => queueBios({ readonly: true }));
+    document.getElementById("biosInitSyncBtn").addEventListener("click", () => queueBios({ readonly: true }));
+    document.getElementById("biosCancelBtn").addEventListener("click", async () => {
+      try {
+        const r = await apiPost("/api/bios/cancel", {});
+        toast(r.message || "已撤销待生效修改");
+        refresh(false);
+      } catch (err) { toast("撤销失败: " + err.message); }
+    });
+
+    const rebootDlg = document.getElementById("biosRebootDlg");
+    document.getElementById("biosRebootBtn").addEventListener("click", () => {
+      if (typeof rebootDlg.showModal === "function") rebootDlg.showModal();
+      else if (confirm("确认立即重启并自动应用待生效的 BIOS 设置？")) {
+        apiPost("/api/bios/reboot", { confirm: true }).then(r => toast(r.message)).catch(e => toast(e.message));
+      }
+    });
+    document.getElementById("biosDlgCancel").addEventListener("click", () => rebootDlg.close());
+    document.getElementById("biosDlgConfirm").addEventListener("click", async () => {
+      rebootDlg.close();
+      try {
+        const r = await apiPost("/api/bios/reboot", { confirm: true });
+        toast(r.message || "正在重启，约 40 秒后恢复");
+      } catch (err) { toast("重启请求失败: " + err.message); }
+    });
+
+    // Diagnostics Page Events
+    document.querySelectorAll("#diagDurSeg button").forEach(b => {
+      b.addEventListener("click", () => {
+        diagDur = Number(b.dataset.dur);
+        document.querySelectorAll("#diagDurSeg button").forEach(x => x.classList.toggle("active", x === b));
+      });
+    });
+
+    document.querySelectorAll(".led-test").forEach(b => {
+      b.addEventListener("click", async () => {
+        try {
+          await apiPost("/api/led/test", { target: b.dataset.target, duration: diagDur });
+          toast(`已点亮「${b.textContent}」持续 ${diagDur} 秒`);
+        } catch (err) { toast("触发失败: " + err.message); }
+      });
+    });
+
+    document.querySelectorAll(".beep-test").forEach(b => {
+      b.addEventListener("click", async () => {
+        try {
+          await apiPost("/api/buzzer/beep", {
+            freq: Number(b.dataset.freq),
+            duration_ms: Number(b.dataset.dur),
+            repeat: Number(b.dataset.rep),
+            gap_ms: 120
+          });
+          toast(`蜂鸣器试响：${b.textContent}`);
+        } catch (err) { toast("发声失败: " + err.message); }
+      });
+    });
+
+    const cusFreq = document.getElementById("cusFreqSlider");
+    cusFreq.addEventListener("input", e => { document.getElementById("cusFreqTxt").textContent = e.target.value; });
+    document.getElementById("cusBeepBtn").addEventListener("click", async () => {
+      try {
+        await apiPost("/api/buzzer/beep", { freq: Number(cusFreq.value), duration_ms: 180, repeat: 1, gap_ms: 100 });
+        toast(`试响 ${cusFreq.value} Hz`);
+      } catch (err) { toast("发声失败: " + err.message); }
+    });
+
+    document.getElementById("diagRefreshBtn").addEventListener("click", () => { refresh(true); toast("状态已刷新"); });
+
+    refresh(true);
+    schedulePoll();
+  </script>
+</body>
+</html>

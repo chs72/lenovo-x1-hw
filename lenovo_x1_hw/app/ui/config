@@ -1,0 +1,17 @@
+{
+  ".url": {
+    "lenovo_x1_hw.main": {
+      "title": "联想 X1 硬件助手",
+      "icon": "images/icon_{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/lenovo_x1_hw",
+      "gatewaySocket": "app.sock",
+      "url": "/app/lenovo_x1_hw",
+      "allUsers": false,
+      "control": {
+        "accessPerm": "readonly"
+      }
+    }
+  }
+}
